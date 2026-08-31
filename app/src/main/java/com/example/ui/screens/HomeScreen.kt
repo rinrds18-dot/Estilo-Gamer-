@@ -673,26 +673,11 @@ fun HomeScreen(
                                                     fontSize = 11.sp,
                                                     fontWeight = FontWeight.Bold
                                                 )
-                                                if (game.hasPtBrVoice) {
-                                                    Text(
-                                                        text = "🇧🇷 Dublado",
-                                                        color = NeonCyan,
-                                                        fontSize = 9.sp,
-                                                        fontWeight = FontWeight.Bold
-                                                    )
-                                                } else if (game.hasPtBrSubtitles) {
-                                                    Text(
-                                                        text = "🇧🇷 PT-BR",
-                                                        color = TextSecondary,
-                                                        fontSize = 9.sp
-                                                    )
-                                                } else {
-                                                    Text(
-                                                        text = game.developer.take(12),
-                                                        color = TextMuted,
-                                                        fontSize = 9.sp
-                                                    )
-                                                }
+                                                Text(
+                                                    text = game.releaseDate.takeLast(4),
+                                                    color = TextMuted,
+                                                    fontSize = 10.sp
+                                                )
                                             }
                                         }
                                     }

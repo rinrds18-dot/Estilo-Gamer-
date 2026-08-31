@@ -82,7 +82,6 @@ fun SearchFilterScreen(
     val selectedGenre by viewModel.selectedGenre.collectAsStateWithLifecycle()
     val selectedAgeRating by viewModel.selectedAgeRating.collectAsStateWithLifecycle()
     val selectedPlatform by viewModel.selectedPlatform.collectAsStateWithLifecycle()
-    val selectedLanguage by viewModel.selectedLanguage.collectAsStateWithLifecycle()
     val selectedSortOrder by viewModel.selectedSortOrder.collectAsStateWithLifecycle()
     val filteredGames by viewModel.filteredGames.collectAsStateWithLifecycle()
     val userLibrary by viewModel.userLibrary.collectAsStateWithLifecycle()
@@ -96,7 +95,6 @@ fun SearchFilterScreen(
     val hasActiveFilters = selectedGenre != "Todos" ||
         selectedAgeRating != "Todos" ||
         selectedPlatform != "Todos" ||
-        selectedLanguage != "Todos" ||
         selectedSortOrder != GameSortOrder.CRITIC_DESC ||
         searchQuery.isNotBlank()
 
@@ -465,53 +463,6 @@ fun SearchFilterScreen(
                                         ) {
                                             Text(
                                                 text = age,
-                                                color = if (isSelected) Color.White else TextSecondary,
-                                                fontSize = 11.sp,
-                                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-
-                            // Language / Idioma filter
-                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Text(
-                                    text = "🌐 Idioma & Localização:",
-                                    color = TextPrimary,
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                FlowRow(
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
-                                    listOf(
-                                        "Todos" to "Todos",
-                                        "Dublado PT-BR" to "🇧🇷 Dublado PT-BR",
-                                        "Legendas PT-BR" to "🇧🇷 Legendas PT-BR",
-                                        "100% PT-BR" to "✨ 100% PT-BR",
-                                        "Inglês" to "🇺🇸 Inglês",
-                                        "Japonês" to "🇯🇵 Japonês",
-                                        "Espanhol" to "🇪🇸 Espanhol"
-                                    ).forEach { (langKey, langLabel) ->
-                                        val isSelected = selectedLanguage == langKey
-                                        val chipColor = when (langKey) {
-                                            "Dublado PT-BR" -> NeonEmerald
-                                            "Legendas PT-BR" -> NeonCyan
-                                            "100% PT-BR" -> CyberPrimaryLight
-                                            else -> CyberPrimary
-                                        }
-                                        Box(
-                                            modifier = Modifier
-                                                .clip(RoundedCornerShape(8.dp))
-                                                .background(if (isSelected) chipColor else GameSurfaceElevated)
-                                                .border(1.dp, if (isSelected) chipColor else GameSurfaceBorder, RoundedCornerShape(8.dp))
-                                                .clickable { viewModel.setSelectedLanguage(langKey) }
-                                                .padding(horizontal = 10.dp, vertical = 5.dp)
-                                        ) {
-                                            Text(
-                                                text = langLabel,
                                                 color = if (isSelected) Color.White else TextSecondary,
                                                 fontSize = 11.sp,
                                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal

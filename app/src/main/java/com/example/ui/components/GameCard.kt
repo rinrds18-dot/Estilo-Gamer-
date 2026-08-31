@@ -240,14 +240,13 @@ fun GameCard(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // Score Badges & Language
+                    // Score Badges
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         CriticScoreBadge(score = game.criticScore)
                         UserScoreBadge(score = game.userScore)
-                        GameCardLanguageBadge(game = game)
                     }
 
                     // Compatible Devices

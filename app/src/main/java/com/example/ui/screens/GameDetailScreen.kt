@@ -69,7 +69,6 @@ import com.example.data.model.UserLibraryItem
 import com.example.ui.components.AddCommentDialog
 import com.example.ui.components.AgeRatingBadge
 import com.example.ui.components.CriticScoreBadge
-import com.example.ui.components.LanguageDetailSection
 import com.example.ui.components.PlatformChip
 import com.example.ui.components.ShareDialog
 import com.example.ui.components.UserScoreBadge
@@ -454,13 +453,6 @@ fun GameDetailScreen(
                         }
                     }
                 }
-            }
-        }
-
-        // Language & Localization Card
-        item {
-            Box(modifier = Modifier.padding(horizontal = 16.dp)) {
-                LanguageDetailSection(game = game)
             }
         }
 

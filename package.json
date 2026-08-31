@@ -2,7 +2,7 @@
   "name": "estilo-gamer",
   "version": "1.0.0",
   "private": true,
-  "description": "Estilo-Gamer - Plataforma de jogos com rankings, busca, filtros de idiomas, catálogo PS2/PS3 e biblioteca pessoal.",
+  "description": "Estilo-Gamer - Plataforma de jogos com rankings, busca, catálogo PS2/PS3, jogos mobile e biblioteca pessoal.",
   "scripts": {
     "build": "mkdir -p public && cp -rf index.html public/",
     "start": "npx serve public"

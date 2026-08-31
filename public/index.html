@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Estilo-Gamer | Rankings, Notas, Catálogo PS2/PS3 e Idiomas</title>
-  <meta name="description" content="Plataforma gamer completa com rankings de notas dos usuários e da crítica, dublagens e legendas em PT-BR, catálogo clássico de PS2 e PS3 e biblioteca pessoal.">
+  <title>Estilo-Gamer | Rankings, Notas, Catálogo PS2/PS3, Mobile e Comunidade</title>
+  <meta name="description" content="Plataforma gamer completa com rankings de notas dos usuários e da crítica, catálogo clássico de PS2 e PS3, universo mobile (Android e iOS), roleta da sorte e biblioteca pessoal.">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -42,6 +42,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Google Identity Services (GIS) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   
   <!-- Canvas Confetti for Roulette -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -101,32 +104,90 @@
       </div>
 
       <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-1">
-        <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-indigo-600 text-white">
+      <nav class="hidden lg:flex items-center gap-1">
+        <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-indigo-600 text-white">
           <i class="fa-solid fa-house"></i> Início
         </button>
-        <button onclick="switchTab('mobile')" id="nav-mobile" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-gray-300 hover:text-white hover:bg-gray-800">
-          <i class="fa-solid fa-mobile-screen-button text-emerald-400"></i> Jogos Mobile
+        <button onclick="switchTab('mobile')" id="nav-mobile" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-gray-300 hover:text-white hover:bg-gray-800">
+          <i class="fa-solid fa-mobile-screen-button text-emerald-400"></i> Mobile
         </button>
-        <button onclick="switchTab('catalog')" id="nav-catalog" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-gray-300 hover:text-white hover:bg-gray-800">
-          <i class="fa-solid fa-layer-group"></i> Catálogo Geral
+        <button onclick="switchTab('catalog')" id="nav-catalog" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-gray-300 hover:text-white hover:bg-gray-800">
+          <i class="fa-solid fa-layer-group"></i> Catálogo
         </button>
-        <button onclick="switchTab('retro')" id="nav-retro" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-gray-300 hover:text-white hover:bg-gray-800">
+        <button onclick="switchTab('retro')" id="nav-retro" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-gray-300 hover:text-white hover:bg-gray-800">
           <i class="fa-solid fa-trophy text-amber-400"></i> PS2 & PS3
         </button>
-        <button onclick="switchTab('library')" id="nav-library" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-gray-300 hover:text-white hover:bg-gray-800">
-          <i class="fa-solid fa-bookmark text-cyan-400"></i> Minha Biblioteca (<span id="library-count-badge">0</span>)
+        <button onclick="switchTab('chat')" id="nav-chat" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-gray-300 hover:text-white hover:bg-gray-800 relative">
+          <i class="fa-solid fa-comments text-purple-400"></i> Chat Gamer
+          <span id="chat-nav-badge" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        </button>
+        <button onclick="switchTab('library')" id="nav-library" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-gray-300 hover:text-white hover:bg-gray-800">
+          <i class="fa-solid fa-bookmark text-cyan-400"></i> Biblioteca (<span id="library-count-badge">0</span>)
         </button>
       </nav>
 
-      <!-- Action Buttons -->
+      <!-- Action Buttons & Google Auth -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="openRouletteModal()" class="px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-purple-900/30 transition active:scale-95">
-          <i class="fa-solid fa-dice text-amber-300"></i> <span class="hidden xs:inline">Roleta</span>
+        <button onclick="openRouletteModal()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-semibold text-xs flex items-center gap-1.5 shadow-lg shadow-purple-900/30 transition active:scale-95">
+          <i class="fa-solid fa-dice text-amber-300"></i> <span class="hidden sm:inline">Roleta</span>
         </button>
-        <button onclick="openAddGameModal()" class="px-3 sm:px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-indigo-600/30 transition active:scale-95">
-          <i class="fa-solid fa-plus"></i> <span class="hidden xs:inline">Cadastrar</span>
+        <button onclick="openAddGameModal()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs flex items-center gap-1.5 shadow-lg shadow-indigo-600/30 transition active:scale-95">
+          <i class="fa-solid fa-plus"></i> <span class="hidden sm:inline">Cadastrar</span>
         </button>
+
+        <!-- Google Auth Container -->
+        <div id="auth-container" class="relative">
+          <!-- Logged Out Button -->
+          <button id="btn-google-login" onclick="openGoogleAuthModal()" class="px-3 py-2 rounded-xl bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs flex items-center gap-2 shadow-md hover:shadow-lg transition active:scale-95 border border-gray-200">
+            <svg class="w-4 h-4" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>
+            <span class="hidden sm:inline">Entrar com Google</span>
+            <span class="sm:hidden">Entrar</span>
+          </button>
+
+          <!-- Logged In User Badge (Hidden by default) -->
+          <div id="user-badge" class="hidden relative">
+            <button onclick="toggleUserDropdown()" class="flex items-center gap-2 p-1.5 pr-3 rounded-xl bg-gray-800 hover:bg-gray-700 border border-gray-700 transition">
+              <img id="user-avatar-img" src="" alt="Avatar" class="w-7 h-7 rounded-lg object-cover ring-2 ring-indigo-500">
+              <div class="text-left hidden sm:block leading-tight">
+                <div id="user-name-label" class="text-xs font-bold text-white truncate max-w-[100px]">Gamer</div>
+                <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down text-[10px] text-gray-400"></i>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-gray-900 border border-gray-700 shadow-2xl p-2 z-50 space-y-1">
+              <div class="p-2 border-b border-gray-800">
+                <div id="dropdown-user-name" class="text-xs font-bold text-white truncate">Nome do Usuário</div>
+                <div id="dropdown-user-email" class="text-[11px] text-gray-400 truncate">email@gmail.com</div>
+                <div class="mt-1 flex items-center gap-1 text-[10px] font-bold text-indigo-400">
+                  <i class="fa-brands fa-google text-xs"></i> Conta Google Conectada
+                </div>
+              </div>
+              <button onclick="openUserProfileModal(); toggleUserDropdown();" class="w-full text-left px-3 py-2 rounded-xl text-xs text-gray-300 hover:text-white hover:bg-gray-800 flex items-center gap-2 transition">
+                <i class="fa-solid fa-id-badge text-indigo-400"></i> Meu Perfil Gamer
+              </button>
+              <button onclick="switchTab('library'); toggleUserDropdown();" class="w-full text-left px-3 py-2 rounded-xl text-xs text-gray-300 hover:text-white hover:bg-gray-800 flex items-center gap-2 transition">
+                <i class="fa-solid fa-bookmark text-cyan-400"></i> Minha Biblioteca
+              </button>
+              <button onclick="switchTab('chat'); toggleUserDropdown();" class="w-full text-left px-3 py-2 rounded-xl text-xs text-gray-300 hover:text-white hover:bg-gray-800 flex items-center gap-2 transition">
+                <i class="fa-solid fa-comments text-purple-400"></i> Chat da Comunidade
+              </button>
+              <div class="border-t border-gray-800 pt-1">
+                <button onclick="logoutGoogleUser(); toggleUserDropdown();" class="w-full text-left px-3 py-2 rounded-xl text-xs text-rose-400 hover:bg-rose-500/10 flex items-center gap-2 transition">
+                  <i class="fa-solid fa-arrow-right-from-bracket"></i> Desconectar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -219,23 +280,6 @@
         </div>
       </div>
 
-      <!-- GAMES WITH PT-BR VOICE DUBBING -->
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="text-2xl">🇧🇷</span>
-            <h2 class="text-xl sm:text-2xl font-bold font-heading text-white">Destaques 100% Dublados em Português</h2>
-          </div>
-          <button onclick="applyFilterAndGo('language', 'Dublado PT-BR')" class="text-xs sm:text-sm text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
-            Filtrar Todos Dublados <i class="fa-solid fa-arrow-right text-xs"></i>
-          </button>
-        </div>
-
-        <div id="ptbr-dubbed-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- Populated via JS -->
-        </div>
-      </div>
-
     </div>
 
     <!-- TAB 2: FULL CATALOG WITH ADVANCED FILTERS -->
@@ -263,17 +307,7 @@
           </div>
         </div>
 
-        <!-- Filter Chips Row 2: Languages & Localization (PT-BR, English, etc.) -->
-        <div class="space-y-1.5">
-          <label class="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
-            <i class="fa-solid fa-language text-emerald-400"></i> Idiomas & Dublagens
-          </label>
-          <div id="language-chips" class="flex flex-wrap gap-2 text-xs">
-            <!-- Buttons generated dynamically -->
-          </div>
-        </div>
-
-        <!-- Filter Chips Row 3: Genres & Age Rating & Sort -->
+        <!-- Filter Chips Row 2: Genres & Age Rating & Sort -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 border-t border-gray-800/80">
           <div>
             <label class="text-xs font-bold text-gray-400 block mb-1">Gênero</label>
@@ -450,7 +484,6 @@
           <button onclick="setMobileFilter('RPG')" id="btn-mobile-rpg" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition">⚔️ RPGs & Gacha</button>
           <button onclick="setMobileFilter('FPS')" id="btn-mobile-fps" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition">🎯 Shooters & Battle Royale</button>
           <button onclick="setMobileFilter('Estratégia')" id="btn-mobile-strat" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition">♟️ Estratégia & MOBAs</button>
-          <button onclick="setMobileFilter('Dublado')" id="btn-mobile-dub" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition">🇧🇷 Dublados PT-BR</button>
         </div>
       </div>
 
@@ -461,10 +494,220 @@
 
     </div>
 
+    <!-- TAB 6: COMUNIDADE & CHAT AO VIVO GAMER -->
+    <div id="tab-chat" class="tab-content hidden space-y-6">
+      
+      <!-- Chat Header Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 border border-purple-500/30 p-6 sm:p-8 shadow-2xl">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-4 text-center sm:text-left">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center text-3xl text-white shadow-lg shadow-purple-900/50">
+              <i class="fa-solid fa-comments"></i>
+            </div>
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 text-xs font-bold uppercase">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Chat Gamer em Tempo Real
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-black font-heading text-white mt-1">
+                Lounge & Bate-Papo da Comunidade
+              </h2>
+              <p class="text-xs sm:text-sm text-gray-300">
+                Converse ao vivo com outros jogadores, compartilhe dicas, combine partidas e debata sobre seus títulos favoritos.
+              </p>
+            </div>
+          </div>
+
+          <!-- Active Online Count & Audio Chime Toggle -->
+          <div class="flex items-center gap-3 bg-gray-900/80 border border-gray-700/80 px-4 py-2.5 rounded-2xl backdrop-blur-md">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <div class="text-xs font-bold text-white"><span id="online-users-count">24</span> Online</div>
+            </div>
+            <div class="h-4 w-px bg-gray-700"></div>
+            <button onclick="toggleChatSound()" id="btn-chat-sound" class="text-xs text-gray-400 hover:text-white flex items-center gap-1.5 transition" title="Ativar/Desativar Som de Mensagens">
+              <i class="fa-solid fa-volume-high text-indigo-400" id="sound-icon"></i> <span class="hidden xs:inline">Som</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat Channel Selector Tabs -->
+        <div class="mt-6 pt-4 border-t border-gray-800 flex flex-wrap gap-2">
+          <button onclick="switchChatChannel('general')" id="chat-tab-general" class="chat-channel-btn px-4 py-2 rounded-xl text-xs font-bold bg-purple-600 text-white transition flex items-center gap-2">
+            <i class="fa-solid fa-globe"></i> 🌐 Lounge Geral
+          </button>
+          <button onclick="switchChatChannel('mobile')" id="chat-tab-mobile" class="chat-channel-btn px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition flex items-center gap-2">
+            <i class="fa-solid fa-mobile-screen text-emerald-400"></i> 📱 Mobile & Gacha
+          </button>
+          <button onclick="switchChatChannel('retro')" id="chat-tab-retro" class="chat-channel-btn px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition flex items-center gap-2">
+            <i class="fa-solid fa-trophy text-amber-400"></i> 🕹️ PS2 & PS3 Retrô
+          </button>
+          <button onclick="switchChatChannel('squads')" id="chat-tab-squads" class="chat-channel-btn px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition flex items-center gap-2">
+            <i class="fa-solid fa-users text-cyan-400"></i> 🏆 Multiplayer & Squads
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Chat Interface Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        
+        <!-- Left & Center: Chat Feed & Input (3 Cols) -->
+        <div class="lg:col-span-3 glass-card rounded-3xl border border-gray-800 flex flex-col h-[620px] overflow-hidden shadow-2xl">
+          
+          <!-- Channel Info Header Bar -->
+          <div class="p-4 bg-gray-900/90 border-b border-gray-800 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center font-bold text-base" id="active-channel-icon">
+                <i class="fa-solid fa-globe"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-white flex items-center gap-2" id="active-channel-title">
+                  Canal: Lounge Geral
+                </h3>
+                <p class="text-[11px] text-gray-400" id="active-channel-desc">Bate-papo livre sobre lançamentos, notas e novidades do mundo dos games.</p>
+              </div>
+            </div>
+
+            <!-- Quick Action: Clear / Filter -->
+            <div class="flex items-center gap-2">
+              <button onclick="clearCurrentChatHistory()" class="px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-[11px] text-gray-400 hover:text-rose-400 transition" title="Limpar mensagens locais">
+                <i class="fa-solid fa-trash-can"></i> Limpar
+              </button>
+            </div>
+          </div>
+
+          <!-- Messages Stream Container -->
+          <div id="chat-messages-container" class="flex-1 p-4 sm:p-6 overflow-y-auto custom-scrollbar space-y-4">
+            <!-- Messages populated via JS -->
+          </div>
+
+          <!-- Typing Indicator -->
+          <div id="chat-typing-indicator" class="hidden px-6 py-1 text-[11px] text-indigo-400 italic flex items-center gap-1.5 bg-gray-900/40">
+            <i class="fa-solid fa-keyboard animate-bounce"></i> <span id="typing-username">Alguém</span> está digitando...
+          </div>
+
+          <!-- Emoji Quick Bar -->
+          <div class="px-4 py-1.5 bg-gray-900/60 border-t border-gray-800/80 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar py-0.5">
+              <span class="text-[11px] text-gray-500 font-bold mr-1">Reações:</span>
+              <button onclick="insertChatEmoji('🔥')" class="hover:scale-125 transition">🔥</button>
+              <button onclick="insertChatEmoji('🎮')" class="hover:scale-125 transition">🎮</button>
+              <button onclick="insertChatEmoji('🏆')" class="hover:scale-125 transition">🏆</button>
+              <button onclick="insertChatEmoji('❤️')" class="hover:scale-125 transition">❤️</button>
+              <button onclick="insertChatEmoji('💀')" class="hover:scale-125 transition">💀</button>
+              <button onclick="insertChatEmoji('🇧🇷')" class="hover:scale-125 transition">🇧🇷</button>
+              <button onclick="insertChatEmoji('🚀')" class="hover:scale-125 transition">🚀</button>
+              <button onclick="insertChatEmoji('👑')" class="hover:scale-125 transition">👑</button>
+              <button onclick="insertChatEmoji('⚡')" class="hover:scale-125 transition">⚡</button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="insertGameMention()" class="text-[11px] text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1">
+                <i class="fa-solid fa-gamepad"></i> Marcar Jogo
+              </button>
+            </div>
+          </div>
+
+          <!-- Chat Input Bar -->
+          <div class="p-4 bg-gray-900/95 border-t border-gray-800">
+            <!-- Non-authenticated Prompt Alert -->
+            <div id="chat-auth-prompt" class="hidden mb-3 p-3 rounded-2xl bg-indigo-950/60 border border-indigo-500/40 flex items-center justify-between">
+              <div class="flex items-center gap-2 text-xs text-gray-300">
+                <i class="fa-brands fa-google text-indigo-400 text-base"></i>
+                <span>Faça login com sua conta do Google para conversar com seu nome e foto oficial!</span>
+              </div>
+              <button onclick="openGoogleAuthModal()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-gray-100 text-gray-900 font-bold text-xs shadow-md transition">
+                Entrar com Google
+              </button>
+            </div>
+
+            <form id="chat-form" onsubmit="handleSendChatMessage(event)" class="flex items-center gap-2 sm:gap-3">
+              <input type="text" id="chat-input" placeholder="Envie uma mensagem para a comunidade... (Pressione Enter)" class="flex-1 px-4 py-3 rounded-2xl bg-gray-800 border border-gray-700 text-white placeholder-gray-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 text-sm transition">
+              <button type="submit" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-indigo-600/30 transition active:scale-95">
+                <i class="fa-solid fa-paper-plane"></i> <span class="hidden sm:inline">Enviar</span>
+              </button>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Online Community Members (1 Col) -->
+        <div class="glass-card rounded-3xl border border-gray-800 p-5 flex flex-col h-[620px] shadow-2xl">
+          <div class="flex items-center justify-between pb-3 border-b border-gray-800">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-users text-emerald-400"></i> Membros Ativos
+            </h3>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Ao Vivo</span>
+          </div>
+
+          <!-- Online Users List -->
+          <div id="online-users-list" class="flex-1 overflow-y-auto custom-scrollbar py-3 space-y-3">
+            <!-- Populated via JS -->
+          </div>
+
+          <!-- Community Guidelines Card -->
+          <div class="pt-3 border-t border-gray-800 text-[11px] text-gray-400 space-y-1">
+            <div class="font-bold text-gray-300 flex items-center gap-1">
+              <i class="fa-solid fa-shield-halved text-indigo-400"></i> Regras da Comunidade
+            </div>
+            <p>Seja respeitoso, sem spoilers sem aviso prévio e divirta-se jogando!</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
   </main>
 
+  <!-- FLOATING CHAT TRIGGER BUTTON -->
+  <div class="fixed bottom-20 md:bottom-6 right-5 z-40">
+    <button onclick="toggleFloatingChat()" id="btn-floating-chat" class="relative w-13 h-13 p-3.5 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white shadow-2xl hover:scale-105 transition active:scale-95 flex items-center justify-center border border-purple-400/40">
+      <i class="fa-solid fa-comments text-xl"></i>
+      <span id="floating-unread-dot" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-gray-900 animate-pulse"></span>
+    </button>
+  </div>
+
+  <!-- FLOATING MINI CHAT POPUP WINDOW -->
+  <div id="floating-chat-window" class="fixed bottom-24 md:bottom-20 right-5 z-40 hidden w-96 max-w-[92vw] h-[480px] rounded-3xl bg-gray-900 border border-gray-700 shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
+    <!-- Mini Header -->
+    <div class="p-3.5 bg-gradient-to-r from-purple-900 via-indigo-900 to-gray-900 border-b border-gray-700/80 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('chat'); toggleFloatingChat();">
+        <div class="w-7 h-7 rounded-lg bg-purple-500 flex items-center justify-center text-white text-xs">
+          <i class="fa-solid fa-comments"></i>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-white flex items-center gap-1.5">
+            Lounge Gamer <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          </div>
+          <div class="text-[10px] text-purple-200">Clique para abrir completo</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <button onclick="switchTab('chat'); toggleFloatingChat();" class="w-7 h-7 rounded-lg bg-gray-800/80 hover:bg-gray-700 text-gray-300 flex items-center justify-center text-xs" title="Expandir">
+          <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+        </button>
+        <button onclick="toggleFloatingChat()" class="w-7 h-7 rounded-lg bg-gray-800/80 hover:bg-gray-700 text-gray-300 flex items-center justify-center text-xs" title="Fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mini Messages Stream -->
+    <div id="mini-chat-messages" class="flex-1 p-3 overflow-y-auto custom-scrollbar space-y-2.5 bg-gray-950/60">
+      <!-- Mini stream -->
+    </div>
+
+    <!-- Mini Input -->
+    <form id="mini-chat-form" onsubmit="handleSendMiniChatMessage(event)" class="p-2.5 bg-gray-900 border-t border-gray-800 flex gap-2">
+      <input type="text" id="mini-chat-input" placeholder="Mensagem rápida..." class="flex-1 px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-indigo-500">
+      <button type="submit" class="px-3 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center justify-center transition">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+  </div>
+
   <!-- MOBILE BOTTOM NAVIGATION BAR -->
-  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 glass-card border-t border-gray-800 px-3 py-2 flex items-center justify-around">
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 glass-card border-t border-gray-800 px-2 py-2 flex items-center justify-around">
     <button onclick="switchTab('home')" class="mobile-nav-btn flex flex-col items-center gap-1 text-indigo-400 text-xs font-semibold py-1">
       <i class="fa-solid fa-house text-base"></i>
       <span>Início</span>
@@ -481,9 +724,14 @@
       <i class="fa-solid fa-trophy text-amber-400 text-base"></i>
       <span>PS2/PS3</span>
     </button>
+    <button onclick="switchTab('chat')" class="mobile-nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-white text-xs font-semibold py-1 relative">
+      <i class="fa-solid fa-comments text-purple-400 text-base"></i>
+      <span>Chat</span>
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 absolute top-1 right-3 animate-ping"></span>
+    </button>
     <button onclick="switchTab('library')" class="mobile-nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-white text-xs font-semibold py-1">
       <i class="fa-solid fa-bookmark text-cyan-400 text-base"></i>
-      <span>Biblioteca</span>
+      <span>Salvos</span>
     </button>
   </div>
 
@@ -538,44 +786,6 @@
           <!-- Library Action Toggle Buttons -->
           <div id="modal-library-actions" class="flex flex-wrap items-center gap-2">
             <!-- Populated dynamically via JS -->
-          </div>
-        </div>
-
-        <!-- HIGHLIGHT: COMPLETE LOCALIZATION / IDIOMAS SECTION -->
-        <div class="p-5 rounded-2xl bg-gray-800/40 border border-gray-700 space-y-4">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-indigo-600/20 text-indigo-400 flex items-center justify-center">
-                <i class="fa-solid fa-language text-lg"></i>
-              </div>
-              <div>
-                <h4 class="text-sm font-bold text-white">🌐 Idiomas & Localização</h4>
-                <p class="text-[11px] text-gray-400">Dublagem oficial, legendas e menus disponíveis</p>
-              </div>
-            </div>
-            <div id="modal-ptbr-badge" class="px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5">
-              <!-- PT-BR Status -->
-            </div>
-          </div>
-
-          <!-- 1. Voice Audio / Dublagem -->
-          <div class="space-y-1.5">
-            <div class="text-xs font-bold text-rose-400 flex items-center gap-1.5">
-              <i class="fa-solid fa-microphone"></i> 🎙️ Dublagem & Áudio (Vozes Faladas):
-            </div>
-            <div id="modal-audio-langs" class="flex flex-wrap gap-2">
-              <!-- Audio Lang Chips -->
-            </div>
-          </div>
-
-          <!-- 2. Subtitles & Interface -->
-          <div class="space-y-1.5 pt-2 border-t border-gray-700/60">
-            <div class="text-xs font-bold text-cyan-400 flex items-center gap-1.5">
-              <i class="fa-solid fa-closed-captioning"></i> 💬 Legendas & Textos de Menus:
-            </div>
-            <div id="modal-sub-langs" class="flex flex-wrap gap-2">
-              <!-- Subtitle Lang Chips -->
-            </div>
           </div>
         </div>
 
@@ -689,18 +899,6 @@
           <input type="text" id="add-platforms" value="PC, PlayStation 5, Xbox Series X/S" class="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white">
         </div>
 
-        <!-- Audio and Subtitle Languages -->
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block font-bold text-rose-400 mb-1">🎙️ Idiomas com Dublagem</label>
-            <input type="text" id="add-audio-langs" value="Português (Brasil), Inglês" placeholder="Ex: Português (Brasil), Inglês" class="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white">
-          </div>
-          <div>
-            <label class="block font-bold text-cyan-400 mb-1">💬 Legendas & Menus</label>
-            <input type="text" id="add-sub-langs" value="Português (Brasil), Inglês, Espanhol" placeholder="Ex: Português (Brasil), Inglês" class="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white">
-          </div>
-        </div>
-
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-bold text-gray-300 mb-1">Nota da Crítica (0-100)</label>
@@ -721,6 +919,121 @@
           Salvar Jogo no Catálogo
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- GOOGLE AUTHENTICATION MODAL -->
+  <div id="google-auth-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="relative w-full max-w-md bg-gray-900 border border-gray-700 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+      <button onclick="closeGoogleAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-800 text-gray-300 hover:text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Google Header -->
+      <div class="text-center space-y-3">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-white flex items-center justify-center shadow-lg shadow-white/10 p-3">
+          <svg class="w-full h-full" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-black font-heading text-white">Entrar com o Google</h3>
+        <p class="text-xs text-gray-400 max-w-xs mx-auto">
+          Conecte sua conta para salvar seus jogos favoritos, avaliar títulos e conversar em tempo real no Chat Gamer!
+        </p>
+      </div>
+
+      <!-- Google GIS Button Render Target -->
+      <div id="g_id_onload"
+           data-client_id="853371982058-demo.apps.googleusercontent.com"
+           data-callback="handleGoogleCredentialResponse"
+           data-auto_prompt="false">
+      </div>
+      <div id="google-gis-btn" class="flex justify-center"></div>
+
+      <!-- Quick 1-Click Fast Connect -->
+      <div class="space-y-3 pt-2">
+        <button onclick="loginWithGoogleFast('Rian Gamer', 'rian.rds.18@gmail.com', 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=150&auto=format&fit=crop&q=80')" class="w-full py-3.5 px-4 rounded-2xl bg-white hover:bg-gray-100 text-gray-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-3 shadow-lg hover:shadow-xl transition active:scale-95 border border-gray-200">
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          <span>Conectar como rian.rds.18@gmail.com</span>
+        </button>
+
+        <div class="relative flex py-1 items-center">
+          <div class="flex-grow border-t border-gray-800"></div>
+          <span class="flex-shrink mx-3 text-[11px] text-gray-500 font-bold uppercase">Ou personalize seu nickname</span>
+          <div class="flex-grow border-t border-gray-800"></div>
+        </div>
+
+        <!-- Custom Gamer Nickname Input -->
+        <div class="space-y-2">
+          <input type="text" id="custom-gamer-name" placeholder="Digite seu apelido gamer (Ex: Alex_Gamer)" class="w-full px-4 py-2.5 rounded-xl bg-gray-800 border border-gray-700 text-white placeholder-gray-400 text-xs focus:outline-none focus:border-indigo-500">
+          <button onclick="loginWithCustomGamerName()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-xs shadow-md transition">
+            <i class="fa-solid fa-gamepad mr-1"></i> Entrar com Nickname Personalizado
+          </button>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-center text-gray-500">
+        🔒 Seus dados e biblioteca são salvos com segurança no seu navegador.
+      </div>
+    </div>
+  </div>
+
+  <!-- USER PROFILE MODAL -->
+  <div id="user-profile-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="relative w-full max-w-md bg-gray-900 border border-gray-700 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">
+      <button onclick="closeUserProfileModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-800 text-gray-300 hover:text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Profile Header -->
+      <div class="text-center space-y-3">
+        <div class="relative inline-block">
+          <img id="profile-modal-avatar" src="" alt="Avatar" class="w-20 h-20 rounded-2xl object-cover ring-4 ring-indigo-500 shadow-xl mx-auto">
+          <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-400 border-2 border-gray-900 flex items-center justify-center text-[10px] text-gray-900">
+            <i class="fa-solid fa-check"></i>
+          </span>
+        </div>
+        <div>
+          <h3 id="profile-modal-name" class="text-xl font-bold font-heading text-white">Nome do Jogador</h3>
+          <p id="profile-modal-email" class="text-xs text-gray-400">email@gmail.com</p>
+          <div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-purple-500/20 to-indigo-500/20 text-purple-300 border border-purple-500/30 text-xs font-bold">
+            <i class="fa-solid fa-trophy text-amber-400"></i> Nível 7 • Mestre dos Jogos
+          </div>
+        </div>
+      </div>
+
+      <!-- Gamer Stats Grid -->
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="p-3 rounded-2xl bg-gray-800/80 border border-gray-700">
+          <div id="stat-profile-favs" class="text-lg font-black text-rose-400">0</div>
+          <div class="text-[10px] text-gray-400 font-bold">Favoritos</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-gray-800/80 border border-gray-700">
+          <div id="stat-profile-finished" class="text-lg font-black text-emerald-400">0</div>
+          <div class="text-[10px] text-gray-400 font-bold">Zerados</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-gray-800/80 border border-gray-700">
+          <div id="stat-profile-messages" class="text-lg font-black text-purple-400">0</div>
+          <div class="text-[10px] text-gray-400 font-bold">Msgs Chat</div>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-2">
+        <button onclick="switchTab('chat'); closeUserProfileModal();" class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-comments"></i> Abrir Chat da Comunidade
+        </button>
+        <button onclick="logoutGoogleUser(); closeUserProfileModal();" class="w-full py-2.5 rounded-xl bg-gray-800 hover:bg-rose-600/20 text-rose-400 font-bold text-xs flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Desconectar da Conta
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1292,6 +1605,7 @@
     let allGames = [];
     let userLibrary = JSON.parse(localStorage.getItem('estilo_gamer_library') || '{}');
     let customComments = JSON.parse(localStorage.getItem('estilo_gamer_comments') || '{}');
+    let currentUser = JSON.parse(localStorage.getItem('estilo_gamer_user') || 'null');
     let currentTab = 'home';
     let selectedPlatform = 'Todos';
     let selectedLanguage = 'Todos';
@@ -1300,6 +1614,106 @@
     let currentLibraryTab = 'all';
     let activeModalGame = null;
     let rouletteGame = null;
+
+    // CHAT SYSTEM STATE
+    let currentChatChannel = 'general';
+    let chatSoundEnabled = localStorage.getItem('estilo_gamer_chat_sound') !== 'false';
+    let floatingChatOpen = false;
+    let chatBroadcastChannel = null;
+
+    const INITIAL_CHAT_MESSAGES = [
+      {
+        id: 'm1',
+        channel: 'general',
+        author: 'Rian Gamer',
+        email: 'rian.rds.18@gmail.com',
+        avatar: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=150&auto=format&fit=crop&q=80',
+        badge: 'Admin Pro',
+        badgeColor: 'indigo',
+        isGoogle: true,
+        text: 'E aí comunidade Estilo Gamer! Bem-vindos ao nosso chat em tempo real. Qual jogo vocês estão zerando nessa semana? 🔥🎮',
+        timestamp: '10:14'
+      },
+      {
+        id: 'm2',
+        channel: 'general',
+        author: 'Beatriz_Souza',
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+        badge: 'VIP',
+        badgeColor: 'purple',
+        isGoogle: true,
+        text: 'Acabei de fechar a DLC de Elden Ring! Que experiência absurda, FromSoftware não erra nunca.',
+        timestamp: '10:18'
+      },
+      {
+        id: 'm3',
+        channel: 'general',
+        author: 'Lucas_PS2',
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+        badge: 'Veterano PS2',
+        badgeColor: 'amber',
+        isGoogle: false,
+        text: 'Rejogando God of War 2 no emulador a 4K 60FPS. Esse jogo envelheceu como vinho fino! 🏛️⚡',
+        timestamp: '10:22'
+      },
+      {
+        id: 'm4',
+        channel: 'mobile',
+        author: 'Camila_Genshin',
+        avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&auto=format&fit=crop&q=80',
+        badge: 'Gacha Master',
+        badgeColor: 'emerald',
+        isGoogle: true,
+        text: 'Alguém mais juntando tiros pro próximo banner de Genshin Impact? Natlan tá incrível demais!',
+        timestamp: '09:45'
+      },
+      {
+        id: 'm5',
+        channel: 'mobile',
+        author: 'Felipe_CODM',
+        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
+        badge: 'Lendário',
+        badgeColor: 'cyan',
+        isGoogle: false,
+        text: 'Buscando duo pro modo Battle Royale no COD Mobile! Quem tiver microfone manda invite aí 🎯',
+        timestamp: '10:05'
+      },
+      {
+        id: 'm6',
+        channel: 'retro',
+        author: 'Marcos_Nostalgia',
+        avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80',
+        badge: 'Colecionador',
+        badgeColor: 'amber',
+        isGoogle: true,
+        text: 'Black do PS2 continua tendo os melhores efeitos de partículas e som de tiro de todos os tempos.',
+        timestamp: '08:30'
+      },
+      {
+        id: 'm7',
+        channel: 'squads',
+        author: 'SquadLeader_BR',
+        avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=150&auto=format&fit=crop&q=80',
+        badge: 'Capitão',
+        badgeColor: 'rose',
+        isGoogle: true,
+        text: 'Recrutando 2 players pro Wild Rift hoje às 20h! Rumo ao Grão-Mestre 🏆',
+        timestamp: '10:30'
+      }
+    ];
+
+    let storedChat = JSON.parse(localStorage.getItem('estilo_gamer_chat_messages') || 'null');
+    let allChatMessages = storedChat || INITIAL_CHAT_MESSAGES;
+
+    const ONLINE_COMMUNITY_USERS = [
+      { name: "Rian Gamer", status: "Jogando Elden Ring", avatar: "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=150&auto=format&fit=crop&q=80", isGoogle: true, role: "Admin" },
+      { name: "Beatriz_Souza", status: "No Chat Lounge", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80", isGoogle: true, role: "VIP" },
+      { name: "Lucas_PS2", status: "Jogando God of War II", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80", isGoogle: false, role: "Membro" },
+      { name: "Camila_Genshin", status: "Explorando Teyvat", avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&auto=format&fit=crop&q=80", isGoogle: true, role: "VIP" },
+      { name: "Felipe_CODM", status: "Ranked COD Mobile", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80", isGoogle: false, role: "Membro" },
+      { name: "Marcos_Nostalgia", status: "Jogando Bully PS2", avatar: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80", isGoogle: true, role: "Membro" },
+      { name: "SquadLeader_BR", status: "Montando Squad", avatar: "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=150&auto=format&fit=crop&q=80", isGoogle: true, role: "Capitão" }
+    ];
 
     // INITIALIZATION
     function init() {
@@ -1314,8 +1728,9 @@
         allGames = [...INITIAL_GAMES];
       }
 
+      initGoogleAuth();
+      initChat();
       renderPlatformChips();
-      renderLanguageChips();
       renderHome();
       renderMobile();
       renderCatalog();
@@ -1328,7 +1743,10 @@
     function switchTab(tabId) {
       currentTab = tabId;
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      const targetTab = document.getElementById('tab-' + tabId);
+      if (targetTab) {
+        targetTab.classList.remove('hidden');
+      }
 
       // Update Desktop Nav UI
       document.querySelectorAll('.nav-btn').forEach(el => {
@@ -1339,6 +1757,11 @@
       if (activeNav) {
         activeNav.classList.remove('text-gray-300', 'hover:bg-gray-800');
         activeNav.classList.add('bg-indigo-600', 'text-white');
+      }
+
+      // If switched to chat, scroll messages to bottom
+      if (tabId === 'chat') {
+        setTimeout(scrollChatToBottom, 50);
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1380,61 +1803,20 @@
       `).join('');
     }
 
-    function renderLanguageChips() {
-      const langs = [
-        { id: "Todos", label: "Todos os Idiomas" },
-        { id: "Dublado PT-BR", label: "🇧🇷 Dublado PT-BR" },
-        { id: "Legendas PT-BR", label: "🇧🇷 Legendas PT-BR" },
-        { id: "100% PT-BR", label: "✨ 100% PT-BR" },
-        { id: "Inglês", label: "🇺🇸 Inglês" },
-        { id: "Japonês", label: "🇯🇵 Japonês" }
-      ];
-      const container = document.getElementById('language-chips');
-      container.innerHTML = langs.map(l => `
-        <button onclick="setLanguageFilter('${l.id}')" class="px-3 py-1.5 rounded-lg border transition ${selectedLanguage === l.id ? 'bg-emerald-600 border-emerald-500 text-white font-bold' : 'bg-gray-900 border-gray-700 text-gray-400 hover:text-gray-200'}">
-          ${l.label}
-        </button>
-      `).join('');
-    }
-
-    function setPlatformFilter(p) {
-      selectedPlatform = p;
-      renderPlatformChips();
-      updateCatalogFilter();
-    }
-
-    function setLanguageFilter(l) {
-      selectedLanguage = l;
-      renderLanguageChips();
-      updateCatalogFilter();
-    }
-
     function resetFilters() {
       document.getElementById('catalog-search').value = '';
       document.getElementById('genre-select').value = 'Todos';
       document.getElementById('age-select').value = 'Todos';
       document.getElementById('sort-select').value = 'critic_desc';
       selectedPlatform = 'Todos';
-      selectedLanguage = 'Todos';
       renderPlatformChips();
-      renderLanguageChips();
       updateCatalogFilter();
     }
 
     // GAME CARD HTML COMPONENT
     function createGameCardHTML(game) {
-      const pt = checkPtBrStatus(game);
       const isFav = userLibrary[game.id] === 'favorite';
       const status = userLibrary[game.id];
-
-      let langBadge = '';
-      if (pt.isFull || pt.hasVoice) {
-        langBadge = `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold">🇧🇷 Dublado PT-BR</span>`;
-      } else if (pt.hasSub) {
-        langBadge = `<span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 text-[10px] font-bold">🇧🇷 Legendas PT-BR</span>`;
-      } else {
-        langBadge = `<span class="px-2 py-0.5 rounded bg-gray-800 text-gray-400 border border-gray-700 text-[10px] font-medium">🌐 Áudio Original</span>`;
-      }
 
       return `
         <div class="glass-card rounded-2xl overflow-hidden border border-gray-800 hover:border-indigo-500/50 transition duration-300 flex flex-col group cursor-pointer shadow-lg hover:shadow-indigo-500/10" onclick="openDetailModal(${game.id})">
@@ -1464,7 +1846,7 @@
             </div>
 
             <div class="pt-2 border-t border-gray-800/80 flex items-center justify-between text-xs">
-              <div>${langBadge}</div>
+              <span class="text-[11px] text-gray-400">${game.platforms.split(',')[0]}</span>
               <button onclick="event.stopPropagation(); toggleQuickFavorite(${game.id})" class="w-8 h-8 rounded-lg flex items-center justify-center text-sm transition ${isFav ? 'text-rose-500 bg-rose-500/20' : 'text-gray-400 hover:text-rose-400 bg-gray-800/60'}">
                 <i class="fa-${isFav ? 'solid' : 'regular'} fa-heart"></i>
               </button>
@@ -1491,10 +1873,6 @@
       // 2. Top Critic Scores
       const topCritic = [...allGames].sort((a, b) => b.criticScore - a.criticScore).slice(0, 6);
       document.getElementById('top-critic-grid').innerHTML = topCritic.map(createGameCardHTML).join('');
-
-      // 3. PT-BR Dubbed Highlights
-      const ptBrGames = allGames.filter(g => checkPtBrStatus(g).hasVoice).slice(0, 6);
-      document.getElementById('ptbr-dubbed-grid').innerHTML = ptBrGames.map(createGameCardHTML).join('');
     }
 
     // RENDER MOBILE HUB
@@ -1506,8 +1884,6 @@
         filtered = filtered.filter(g => g.genre === 'FPS' || (g.subGenres && g.subGenres.toLowerCase().includes('tiro')) || (g.subGenres && g.subGenres.toLowerCase().includes('battle royale')));
       } else if (currentMobileFilter === 'Estratégia') {
         filtered = filtered.filter(g => g.genre === 'Estratégia' || (g.subGenres && g.subGenres.toLowerCase().includes('moba')) || (g.subGenres && g.subGenres.toLowerCase().includes('tower defense')) || (g.subGenres && g.subGenres.toLowerCase().includes('cartas')));
-      } else if (currentMobileFilter === 'Dublado') {
-        filtered = filtered.filter(g => checkPtBrStatus(g).hasVoice);
       }
 
       const grid = document.getElementById('mobile-grid');
@@ -1525,8 +1901,7 @@
         { id: 'btn-mobile-all', val: 'all' },
         { id: 'btn-mobile-rpg', val: 'RPG' },
         { id: 'btn-mobile-fps', val: 'FPS' },
-        { id: 'btn-mobile-strat', val: 'Estratégia' },
-        { id: 'btn-mobile-dub', val: 'Dublado' }
+        { id: 'btn-mobile-strat', val: 'Estratégia' }
       ];
       buttons.forEach(b => {
         const el = document.getElementById(b.id);
@@ -1554,15 +1929,7 @@
         const matchAge = age === 'Todos' || game.ageRating === age;
         const matchPlatform = selectedPlatform === 'Todos' || game.platforms.includes(selectedPlatform);
 
-        const pt = checkPtBrStatus(game);
-        let matchLang = true;
-        if (selectedLanguage === 'Dublado PT-BR') matchLang = pt.hasVoice;
-        else if (selectedLanguage === 'Legendas PT-BR') matchLang = pt.hasSub;
-        else if (selectedLanguage === '100% PT-BR') matchLang = pt.isFull;
-        else if (selectedLanguage === 'Inglês') matchLang = game.audioLanguages && game.audioLanguages.includes('Inglês');
-        else if (selectedLanguage === 'Japonês') matchLang = game.audioLanguages && game.audioLanguages.includes('Japonês');
-
-        return matchQ && matchGenre && matchAge && matchPlatform && matchLang;
+        return matchQ && matchGenre && matchAge && matchPlatform;
       });
 
       // Sorting
@@ -1708,36 +2075,6 @@
       document.getElementById('modal-user-score').textContent = game.userScore;
       document.getElementById('modal-description').textContent = game.description;
 
-      // PT-BR Badge Banner
-      const pt = checkPtBrStatus(game);
-      const ptBadge = document.getElementById('modal-ptbr-badge');
-      if (pt.isFull || pt.hasVoice) {
-        ptBadge.className = "px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/40";
-        ptBadge.innerHTML = "🇧🇷 100% Dublado PT-BR";
-      } else if (pt.hasSub) {
-        ptBadge.className = "px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 bg-cyan-500/20 text-cyan-400 border border-cyan-500/40";
-        ptBadge.innerHTML = "🇧🇷 Legendado PT-BR";
-      } else {
-        ptBadge.className = "px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 bg-gray-800 text-gray-400 border border-gray-700";
-        ptBadge.innerHTML = "🌐 Áudio Original";
-      }
-
-      // Audio Languages Chips
-      const audioList = (game.audioLanguages || "Inglês").split(',').map(s => s.trim());
-      document.getElementById('modal-audio-langs').innerHTML = audioList.map(l => `
-        <span class="px-2.5 py-1 rounded-lg bg-gray-800 text-xs border border-gray-700 text-gray-200 flex items-center gap-1.5">
-          ${getLangFlag(l)} ${l}
-        </span>
-      `).join('');
-
-      // Subtitle Languages Chips
-      const subList = (game.subtitleLanguages || game.languages || "Português (Brasil), Inglês").split(',').map(s => s.trim());
-      document.getElementById('modal-sub-langs').innerHTML = subList.map(l => `
-        <span class="px-2.5 py-1 rounded-lg bg-gray-800 text-xs border border-gray-700 text-gray-200 flex items-center gap-1.5">
-          ${getLangFlag(l)} ${l}
-        </span>
-      `).join('');
-
       // Platforms Chips
       const plats = game.platforms.split(',').map(s => s.trim());
       document.getElementById('modal-platforms').innerHTML = plats.map(p => `
@@ -1793,19 +2130,22 @@
     // COMMENTS SYSTEM
     function renderModalComments(gameId) {
       const baseComments = [
-        { author: "Gabriel_Gamer", text: "Jogabilidade espetacular, trilha sonora inesquecível!", time: "Há 2 horas" },
-        { author: "AnaPlay", text: "A dublagem em português ficou perfeita demais!", time: "Ontem" }
+        { author: "Gabriel_Gamer", avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80", text: "Jogabilidade espetacular, trilha sonora inesquecível!", time: "Há 2 horas" },
+        { author: "AnaPlay", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80", text: "A dublagem em português ficou perfeita demais!", time: "Ontem" }
       ];
       const custom = customComments[gameId] || [];
       const list = [...custom, ...baseComments];
 
       document.getElementById('modal-comments-list').innerHTML = list.map(c => `
-        <div class="p-3 rounded-xl bg-gray-800/60 border border-gray-700/50 space-y-1">
+        <div class="p-3 rounded-2xl bg-gray-800/60 border border-gray-700/50 space-y-1.5">
           <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-indigo-400">@${c.author}</span>
+            <div class="flex items-center gap-2">
+              <img src="${c.avatar || 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=100&auto=format&fit=crop&q=80'}" class="w-5 h-5 rounded-full object-cover ring-1 ring-indigo-500">
+              <span class="font-bold text-indigo-400">@${c.author}</span>
+            </div>
             <span class="text-[10px] text-gray-500">${c.time}</span>
           </div>
-          <p class="text-xs text-gray-200">${c.text}</p>
+          <p class="text-xs text-gray-200 pl-7">${c.text}</p>
         </div>
       `).join('');
     }
@@ -1815,17 +2155,619 @@
       const text = input.value.trim();
       if (!text || !activeModalGame) return;
 
+      const authorName = currentUser ? currentUser.name : "Gamer Anônimo";
+      const authorAvatar = currentUser ? currentUser.avatar : "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=100&auto=format&fit=crop&q=80";
+
       if (!customComments[activeModalGame.id]) {
         customComments[activeModalGame.id] = [];
       }
       customComments[activeModalGame.id].unshift({
-        author: "Você",
+        author: authorName,
+        avatar: authorAvatar,
         text: text,
         time: "Agora mesmo"
       });
       localStorage.setItem('estilo_gamer_comments', JSON.stringify(customComments));
       input.value = '';
       renderModalComments(activeModalGame.id);
+    }
+
+    // ==========================================
+    // GOOGLE AUTHENTICATION & PROFILE SYSTEM
+    // ==========================================
+    function initGoogleAuth() {
+      updateAuthUI();
+
+      // Initialize GIS Button if available
+      try {
+        if (window.google && google.accounts && google.accounts.id) {
+          google.accounts.id.initialize({
+            client_id: "853371982058-demo.apps.googleusercontent.com",
+            callback: handleGoogleCredentialResponse
+          });
+          const btnTarget = document.getElementById('google-gis-btn');
+          if (btnTarget) {
+            google.accounts.id.renderButton(btnTarget, {
+              theme: "filled_blue",
+              size: "large",
+              shape: "pill",
+              text: "continue_with"
+            });
+          }
+        }
+      } catch (err) {
+        console.log("GIS initialization ready for fast connect fallback");
+      }
+    }
+
+    function openGoogleAuthModal() {
+      document.getElementById('google-auth-modal').classList.remove('hidden');
+    }
+
+    function closeGoogleAuthModal() {
+      document.getElementById('google-auth-modal').classList.add('hidden');
+    }
+
+    function toggleUserDropdown() {
+      const dropdown = document.getElementById('user-dropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    function openUserProfileModal() {
+      updateProfileModalStats();
+      document.getElementById('user-profile-modal').classList.remove('hidden');
+    }
+
+    function closeUserProfileModal() {
+      document.getElementById('user-profile-modal').classList.add('hidden');
+    }
+
+    function updateProfileModalStats() {
+      if (!currentUser) return;
+      document.getElementById('profile-modal-avatar').src = currentUser.avatar;
+      document.getElementById('profile-modal-name').textContent = currentUser.name;
+      document.getElementById('profile-modal-email').textContent = currentUser.email;
+
+      const favCount = Object.values(userLibrary).filter(g => g.favorite).length;
+      const finishedCount = Object.values(userLibrary).filter(g => g.status === 'zerado').length;
+      const userMsgCount = allChatMessages.filter(m => m.email === currentUser.email || m.author === currentUser.name).length;
+
+      document.getElementById('stat-profile-favs').textContent = favCount;
+      document.getElementById('stat-profile-finished').textContent = finishedCount;
+      document.getElementById('stat-profile-messages').textContent = userMsgCount;
+    }
+
+    function parseJwt(token) {
+      try {
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+        return JSON.parse(jsonPayload);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function handleGoogleCredentialResponse(response) {
+      if (response.credential) {
+        const payload = parseJwt(response.credential);
+        if (payload) {
+          const user = {
+            name: payload.name || "Gamer Google",
+            email: payload.email || "gamer@gmail.com",
+            avatar: payload.picture || "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=150&auto=format&fit=crop&q=80",
+            provider: "google",
+            joinedAt: new Date().toLocaleDateString('pt-BR')
+          };
+          setLoggedInUser(user);
+        }
+      }
+    }
+
+    function loginWithGoogleFast(name, email, avatar) {
+      const user = {
+        name: name,
+        email: email,
+        avatar: avatar,
+        provider: "google",
+        joinedAt: new Date().toLocaleDateString('pt-BR')
+      };
+      setLoggedInUser(user);
+    }
+
+    function loginWithCustomGamerName() {
+      const input = document.getElementById('custom-gamer-name');
+      const val = input.value.trim();
+      if (!val) return;
+
+      const user = {
+        name: val,
+        email: `${val.toLowerCase().replace(/\s+/g, '')}@gmail.com`,
+        avatar: `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(val)}`,
+        provider: "google",
+        joinedAt: new Date().toLocaleDateString('pt-BR')
+      };
+      setLoggedInUser(user);
+    }
+
+    function setLoggedInUser(user) {
+      currentUser = user;
+      localStorage.setItem('estilo_gamer_user', JSON.stringify(user));
+      closeGoogleAuthModal();
+      updateAuthUI();
+      renderChatMessages();
+
+      // Welcome Notification in chat
+      const welcomeMsg = {
+        id: 'msg_' + Date.now(),
+        channel: currentChatChannel,
+        author: user.name,
+        email: user.email,
+        avatar: user.avatar,
+        badge: 'Gamer Verificado',
+        badgeColor: 'indigo',
+        isGoogle: true,
+        text: `Acabei de me conectar com minha conta do Google! Bora jogar 🎮`,
+        timestamp: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+      };
+      broadcastAndSaveChatMessage(welcomeMsg);
+    }
+
+    function logoutGoogleUser() {
+      currentUser = null;
+      localStorage.removeItem('estilo_gamer_user');
+      updateAuthUI();
+      renderChatMessages();
+    }
+
+    function updateAuthUI() {
+      const btnLogin = document.getElementById('btn-google-login');
+      const userBadge = document.getElementById('user-badge');
+      const chatPrompt = document.getElementById('chat-auth-prompt');
+
+      if (currentUser) {
+        btnLogin.classList.add('hidden');
+        userBadge.classList.remove('hidden');
+        document.getElementById('user-avatar-img').src = currentUser.avatar;
+        document.getElementById('user-name-label').textContent = currentUser.name;
+        document.getElementById('dropdown-user-name').textContent = currentUser.name;
+        document.getElementById('dropdown-user-email').textContent = currentUser.email;
+
+        if (chatPrompt) chatPrompt.classList.add('hidden');
+      } else {
+        btnLogin.classList.remove('hidden');
+        userBadge.classList.add('hidden');
+        if (chatPrompt) chatPrompt.classList.remove('hidden');
+      }
+    }
+
+    // ==========================================
+    // COMMUNITY REALTIME CHAT ENGINE
+    // ==========================================
+    function initChat() {
+      // Setup Cross-tab Realtime Sync via BroadcastChannel
+      try {
+        if ('BroadcastChannel' in window) {
+          chatBroadcastChannel = new BroadcastChannel('estilo_gamer_chat_channel');
+          chatBroadcastChannel.onmessage = (event) => {
+            if (event.data && event.data.type === 'NEW_CHAT_MESSAGE') {
+              allChatMessages.push(event.data.message);
+              localStorage.setItem('estilo_gamer_chat_messages', JSON.stringify(allChatMessages));
+              renderChatMessages();
+              if (chatSoundEnabled) playChimeSound();
+            }
+          };
+        }
+      } catch (err) {
+        console.log("Broadcast channel not supported, falling back to local state");
+      }
+
+      renderChatMessages();
+      renderOnlineUsers();
+      updateChatSoundUI();
+      setupSimulatedCommunity();
+    }
+
+    const CHANNEL_METADATA = {
+      general: {
+        title: "Canal: Lounge Geral",
+        desc: "Bate-papo livre sobre lançamentos, notas e novidades do mundo dos games.",
+        icon: '<i class="fa-solid fa-globe"></i>'
+      },
+      mobile: {
+        title: "Canal: Mobile & Gacha",
+        desc: "Dicas de Genshin, COD Mobile, Free Fire, Wild Rift e novidades para celular.",
+        icon: '<i class="fa-solid fa-mobile-screen text-emerald-400"></i>'
+      },
+      retro: {
+        title: "Canal: PS2 & PS3 Retrô",
+        desc: "Nostalgia pura! Segredos de GTA San Andreas, God of War, Black e clássicos da Sony.",
+        icon: '<i class="fa-solid fa-trophy text-amber-400"></i>'
+      },
+      squads: {
+        title: "Canal: Multiplayer & Squads",
+        desc: "Encontre jogadores, monte esquadrões e combine partidas competitivas.",
+        icon: '<i class="fa-solid fa-users text-cyan-400"></i>'
+      }
+    };
+
+    function switchChatChannel(channel) {
+      currentChatChannel = channel;
+      document.querySelectorAll('.chat-channel-btn').forEach(btn => {
+        btn.classList.remove('bg-purple-600', 'text-white');
+        btn.classList.add('bg-gray-800', 'text-gray-300');
+      });
+
+      const activeBtn = document.getElementById('chat-tab-' + channel);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-gray-800', 'text-gray-300');
+        activeBtn.classList.add('bg-purple-600', 'text-white');
+      }
+
+      const meta = CHANNEL_METADATA[channel] || CHANNEL_METADATA.general;
+      document.getElementById('active-channel-title').innerHTML = meta.title;
+      document.getElementById('active-channel-desc').textContent = meta.desc;
+      document.getElementById('active-channel-icon').innerHTML = meta.icon;
+
+      renderChatMessages();
+    }
+
+    function renderChatMessages() {
+      const container = document.getElementById('chat-messages-container');
+      const miniContainer = document.getElementById('mini-chat-messages');
+
+      const filtered = allChatMessages.filter(m => m.channel === currentChatChannel || (!m.channel && currentChatChannel === 'general'));
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center p-8 text-gray-500">
+            <i class="fa-solid fa-comments text-4xl mb-2 text-gray-600"></i>
+            <p class="text-sm font-bold text-gray-400">Nenhuma mensagem neste canal ainda.</p>
+            <p class="text-xs">Seja o primeiro a mandar uma mensagem e iniciar a conversa!</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = filtered.map(m => {
+          const isMe = currentUser && (m.email === currentUser.email || m.author === currentUser.name);
+          return `
+            <div class="flex items-start gap-3 group animate-in fade-in slide-in-from-bottom-2 duration-150 ${isMe ? 'flex-row-reverse' : ''}">
+              <img src="${m.avatar}" alt="${m.author}" class="w-9 h-9 rounded-2xl object-cover ring-2 ${isMe ? 'ring-indigo-500' : 'ring-gray-700'} shadow-md flex-shrink-0">
+              
+              <div class="space-y-1 max-w-[80%] ${isMe ? 'text-right' : ''}">
+                <div class="flex items-center gap-2 ${isMe ? 'justify-end' : ''}">
+                  <span class="text-xs font-bold ${isMe ? 'text-indigo-300' : 'text-white'}">
+                    ${m.author}
+                  </span>
+                  
+                  ${m.isGoogle ? `
+                    <span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-md bg-indigo-500/20 text-indigo-300 text-[10px] font-bold border border-indigo-500/30" title="Conta Google Conectada">
+                      <i class="fa-brands fa-google text-[9px]"></i> Google
+                    </span>
+                  ` : ''}
+
+                  ${m.badge ? `
+                    <span class="px-1.5 py-0.2 rounded-md bg-purple-500/20 text-purple-300 text-[10px] font-semibold">
+                      ${m.badge}
+                    </span>
+                  ` : ''}
+
+                  <span class="text-[10px] text-gray-500">${m.timestamp}</span>
+                </div>
+
+                <div class="p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed shadow-md ${isMe ? 'bg-indigo-600 text-white rounded-tr-none' : 'bg-gray-800/90 text-gray-200 border border-gray-700/60 rounded-tl-none'}">
+                  ${m.text}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render Mini Chat Popup
+      if (miniContainer) {
+        miniContainer.innerHTML = filtered.slice(-10).map(m => {
+          const isMe = currentUser && (m.email === currentUser.email || m.author === currentUser.name);
+          return `
+            <div class="flex items-start gap-2 text-xs ${isMe ? 'flex-row-reverse' : ''}">
+              <img src="${m.avatar}" class="w-6 h-6 rounded-lg object-cover ring-1 ring-gray-700 flex-shrink-0">
+              <div class="p-2 rounded-xl text-xs ${isMe ? 'bg-indigo-600 text-white' : 'bg-gray-800 text-gray-200'} max-w-[85%]">
+                <div class="font-bold text-[10px] ${isMe ? 'text-indigo-200' : 'text-indigo-400'}">${m.author}</div>
+                <div>${m.text}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      scrollChatToBottom();
+    }
+
+    function scrollChatToBottom() {
+      const container = document.getElementById('chat-messages-container');
+      if (container) {
+        container.scrollTop = container.scrollHeight;
+      }
+      const mini = document.getElementById('mini-chat-messages');
+      if (mini) {
+        mini.scrollTop = mini.scrollHeight;
+      }
+    }
+
+    function handleSendChatMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const authorName = currentUser ? currentUser.name : "Jogador Anônimo";
+      const authorEmail = currentUser ? currentUser.email : "anonimo@estilogamer.com";
+      const authorAvatar = currentUser ? currentUser.avatar : "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=150&auto=format&fit=crop&q=80";
+      const isGoogle = currentUser ? true : false;
+
+      const newMsg = {
+        id: 'msg_' + Date.now(),
+        channel: currentChatChannel,
+        author: authorName,
+        email: authorEmail,
+        avatar: authorAvatar,
+        badge: isGoogle ? 'Verificado' : 'Visitante',
+        badgeColor: 'indigo',
+        isGoogle: isGoogle,
+        text: text,
+        timestamp: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+      };
+
+      broadcastAndSaveChatMessage(newMsg);
+      input.value = '';
+
+      if (chatSoundEnabled) playChimeSound();
+
+      // Trigger automatic community reaction occasionally
+      simulateCommunityReply(text);
+    }
+
+    function handleSendMiniChatMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('mini-chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const authorName = currentUser ? currentUser.name : "Jogador Anônimo";
+      const authorEmail = currentUser ? currentUser.email : "anonimo@estilogamer.com";
+      const authorAvatar = currentUser ? currentUser.avatar : "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=150&auto=format&fit=crop&q=80";
+
+      const newMsg = {
+        id: 'msg_' + Date.now(),
+        channel: currentChatChannel,
+        author: authorName,
+        email: authorEmail,
+        avatar: authorAvatar,
+        badge: currentUser ? 'Verificado' : 'Visitante',
+        badgeColor: 'indigo',
+        isGoogle: !!currentUser,
+        text: text,
+        timestamp: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+      };
+
+      broadcastAndSaveChatMessage(newMsg);
+      input.value = '';
+      if (chatSoundEnabled) playChimeSound();
+    }
+
+    function broadcastAndSaveChatMessage(message) {
+      allChatMessages.push(message);
+      localStorage.setItem('estilo_gamer_chat_messages', JSON.stringify(allChatMessages));
+
+      if (chatBroadcastChannel) {
+        try {
+          chatBroadcastChannel.postMessage({
+            type: 'NEW_CHAT_MESSAGE',
+            message: message
+          });
+        } catch (e) {}
+      }
+
+      renderChatMessages();
+    }
+
+    function insertChatEmoji(emoji) {
+      const input = document.getElementById('chat-input');
+      input.value += ' ' + emoji + ' ';
+      input.focus();
+    }
+
+    function insertGameMention() {
+      const random = allGames[Math.floor(Math.random() * allGames.length)];
+      const input = document.getElementById('chat-input');
+      input.value += ` [${random.title}] `;
+      input.focus();
+    }
+
+    function clearCurrentChatHistory() {
+      if (confirm('Deseja limpar as mensagens deste canal?')) {
+        allChatMessages = allChatMessages.filter(m => m.channel !== currentChatChannel);
+        localStorage.setItem('estilo_gamer_chat_messages', JSON.stringify(allChatMessages));
+        renderChatMessages();
+      }
+    }
+
+    function toggleChatSound() {
+      chatSoundEnabled = !chatSoundEnabled;
+      localStorage.setItem('estilo_gamer_chat_sound', chatSoundEnabled);
+      updateChatSoundUI();
+    }
+
+    function updateChatSoundUI() {
+      const icon = document.getElementById('sound-icon');
+      if (icon) {
+        if (chatSoundEnabled) {
+          icon.className = 'fa-solid fa-volume-high text-indigo-400';
+        } else {
+          icon.className = 'fa-solid fa-volume-xmark text-gray-500';
+        }
+      }
+    }
+
+    function playChimeSound() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12); // A5
+
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      } catch (e) {}
+    }
+
+    function toggleFloatingChat() {
+      floatingChatOpen = !floatingChatOpen;
+      const win = document.getElementById('floating-chat-window');
+      const unreadDot = document.getElementById('floating-unread-dot');
+      if (floatingChatOpen) {
+        win.classList.remove('hidden');
+        unreadDot.classList.add('hidden');
+        setTimeout(() => {
+          document.getElementById('mini-chat-input').focus();
+        }, 50);
+      } else {
+        win.classList.add('hidden');
+      }
+    }
+
+    function renderOnlineUsers() {
+      const container = document.getElementById('online-users-list');
+      if (!container) return;
+
+      const fullList = [...ONLINE_COMMUNITY_USERS];
+      if (currentUser && !fullList.some(u => u.email === currentUser.email)) {
+        fullList.unshift({
+          name: currentUser.name + " (Você)",
+          status: "Online Agora",
+          avatar: currentUser.avatar,
+          isGoogle: true,
+          role: "Você"
+        });
+      }
+
+      container.innerHTML = fullList.map(u => `
+        <div class="flex items-center gap-3 p-2 rounded-2xl hover:bg-gray-800/60 transition cursor-pointer" onclick="mentionUser('${u.name}')">
+          <div class="relative flex-shrink-0">
+            <img src="${u.avatar}" class="w-8 h-8 rounded-xl object-cover ring-2 ring-indigo-500/40">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-gray-900 absolute -bottom-0.5 -right-0.5"></span>
+          </div>
+          <div class="overflow-hidden">
+            <div class="text-xs font-bold text-white truncate flex items-center gap-1">
+              ${u.name}
+              ${u.isGoogle ? '<i class="fa-brands fa-google text-[10px] text-indigo-400"></i>' : ''}
+            </div>
+            <div class="text-[10px] text-emerald-400 font-medium truncate">${u.status}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function mentionUser(userName) {
+      const cleanName = userName.replace(' (Você)', '');
+      const input = document.getElementById('chat-input');
+      input.value += `@${cleanName} `;
+      input.focus();
+    }
+
+    function setupSimulatedCommunity() {
+      // Realistic simulated community interactions to make the chat vibrant
+      setInterval(() => {
+        // Random chance of simulated community member message
+        if (Math.random() < 0.25 && currentTab === 'chat') {
+          const randomUser = ONLINE_COMMUNITY_USERS[Math.floor(Math.random() * ONLINE_COMMUNITY_USERS.length)];
+          const possibleReplies = [
+            "Concordo demais com essa análise!",
+            "Alguém afim de montar squad hoje mais tarde?",
+            "Quem aí já testou os jogos novos da lista do catálogo?",
+            "A dublagem em PT-BR desse jogo tá sensacional!",
+            "Tô na metade da campanha, nota 10/10 até agora 🔥",
+            "Salve galera do chat! Qual a recomendação de hoje?",
+            "O combate desse jogo é o mais fluido do gênero sem dúvidas."
+          ];
+          const text = possibleReplies[Math.floor(Math.random() * possibleReplies.length)];
+
+          // Show typing indicator for 1.5s
+          const indicator = document.getElementById('chat-typing-indicator');
+          const typingName = document.getElementById('typing-username');
+          if (indicator && typingName) {
+            typingName.textContent = randomUser.name;
+            indicator.classList.remove('hidden');
+            setTimeout(() => {
+              indicator.classList.add('hidden');
+              const autoMsg = {
+                id: 'msg_' + Date.now(),
+                channel: currentChatChannel,
+                author: randomUser.name,
+                avatar: randomUser.avatar,
+                badge: randomUser.role,
+                badgeColor: 'purple',
+                isGoogle: randomUser.isGoogle,
+                text: text,
+                timestamp: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+              };
+              broadcastAndSaveChatMessage(autoMsg);
+              if (chatSoundEnabled) playChimeSound();
+            }, 1800);
+          }
+        }
+      }, 35000);
+    }
+
+    function simulateCommunityReply(userMessage) {
+      setTimeout(() => {
+        const randomUser = ONLINE_COMMUNITY_USERS[Math.floor(Math.random() * ONLINE_COMMUNITY_USERS.length)];
+        const indicator = document.getElementById('chat-typing-indicator');
+        const typingName = document.getElementById('typing-username');
+        if (indicator && typingName) {
+          typingName.textContent = randomUser.name;
+          indicator.classList.remove('hidden');
+        }
+
+        setTimeout(() => {
+          if (indicator) indicator.classList.add('hidden');
+          let replyText = "Mandou bem demais! Totalmente de acordo 🎮";
+          const lower = userMessage.toLowerCase();
+          if (lower.includes('elden') || lower.includes('soulslike')) {
+            replyText = "Elden Ring é uma obra de arte! Qual build você tá usando?";
+          } else if (lower.includes('mobile') || lower.includes('cod') || lower.includes('free fire')) {
+            replyText = "Joga no celular ou no emulador? Bora jogar uma partida juntos!";
+          } else if (lower.includes('ps2') || lower.includes('ps3') || lower.includes('god of war') || lower.includes('gta')) {
+            replyText = "A era de ouro dos games! A nostalgia bate forte demais 🕹️";
+          }
+
+          const replyMsg = {
+            id: 'msg_' + Date.now(),
+            channel: currentChatChannel,
+            author: randomUser.name,
+            avatar: randomUser.avatar,
+            badge: randomUser.role,
+            badgeColor: 'purple',
+            isGoogle: randomUser.isGoogle,
+            text: replyText,
+            timestamp: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+          };
+          broadcastAndSaveChatMessage(replyMsg);
+          if (chatSoundEnabled) playChimeSound();
+        }, 2200);
+      }, 1200);
     }
 
     // ROLETA GAMER (RANDOM GAME PICKER)
@@ -1903,8 +2845,6 @@
         description: document.getElementById('add-desc').value.trim() || "Jogo cadastrado por membro da comunidade.",
         criticScore: parseInt(document.getElementById('add-critic').value) || 85,
         userScore: parseFloat(document.getElementById('add-user').value) || 8.8,
-        audioLanguages: document.getElementById('add-audio-langs').value.trim(),
-        subtitleLanguages: document.getElementById('add-sub-langs').value.trim(),
         coverGradientStart: "#6366F1",
         coverGradientEnd: "#4338CA",
         iconEmoji: "🎮"
