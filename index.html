@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estilo-Gamer | Rankings, Notas, Catálogo PS2/PS3 e Idiomas</title>
+  <meta name="description" content="Plataforma gamer completa com rankings de notas dos usuários e da crítica, dublagens e legendas em PT-BR, catálogo clássico de PS2 e PS3 e biblioteca pessoal.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cyber: {
+              50: '#EEF2FF',
+              500: '#6366F1',
+              600: '#4F46E5',
+              700: '#4338CA',
+              dark: '#0B0F19',
+              surface: '#111827',
+              elevated: '#1F2937',
+              border: '#374151'
+            },
+            neon: {
+              emerald: '#10B981',
+              cyan: '#06B6D4',
+              rose: '#F43F5E',
+              amber: '#F59E0B',
+              purple: '#A855F7'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Canvas Confetti for Roulette -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0B0F19;
+      color: #F3F4F6;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Outfit', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #111827;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #374151;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #4F46E5;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(55, 65, 81, 0.6);
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 15px rgba(99, 102, 241, 0.4); }
+      50% { box-shadow: 0 0 30px rgba(99, 102, 241, 0.8); }
+    }
+    .glow-active {
+      animation: pulse-glow 2.5s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0B0F19] text-gray-100 flex flex-col antialiased selection:bg-indigo-600 selection:text-white pb-20 md:pb-0">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 w-full glass-card border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+          <i class="fa-solid fa-gamepad text-white text-xl"></i>
+        </div>
+        <div>
+          <span class="text-xl font-extrabold font-heading tracking-wider bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">ESTILO GAMER</span>
+          <span class="hidden sm:inline-block ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">PRO</span>
+        </div>
+      </div>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-1">
+        <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-indigo-600 text-white">
+          <i class="fa-solid fa-house"></i> Início
+        </button>
+        <button onclick="switchTab('catalog')" id="nav-catalog" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-gray-300 hover:text-white hover:bg-gray-800">
+          <i class="fa-solid fa-layer-group"></i> Catálogo Geral
+        </button>
+        <button onclick="switchTab('retro')" id="nav-retro" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-gray-300 hover:text-white hover:bg-gray-800">
+          <i class="fa-solid fa-trophy text-amber-400"></i> PS2 & PS3
+        </button>
+        <button onclick="switchTab('library')" id="nav-library" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-gray-300 hover:text-white hover:bg-gray-800">
+          <i class="fa-solid fa-bookmark text-cyan-400"></i> Minha Biblioteca (<span id="library-count-badge">0</span>)
+        </button>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openRouletteModal()" class="px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-purple-900/30 transition active:scale-95">
+          <i class="fa-solid fa-dice text-amber-300"></i> <span class="hidden xs:inline">Roleta</span>
+        </button>
+        <button onclick="openAddGameModal()" class="px-3 sm:px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-indigo-600/30 transition active:scale-95">
+          <i class="fa-solid fa-plus"></i> <span class="hidden xs:inline">Cadastrar</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- TAB 1: HOME SCREEN -->
+    <div id="tab-home" class="tab-content space-y-8">
+      
+      <!-- HERO BANNER -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-950 via-slate-900 to-gray-900 border border-indigo-500/30 p-6 sm:p-10 shadow-2xl">
+        <div class="absolute -right-10 -bottom-10 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Catálogo & Localização Completa
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-black font-heading leading-tight tracking-tight text-white">
+            Descubra os Melhores Jogos, <span class="bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">Dublagens & Clássicos</span>
+          </h1>
+          <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+            Consulte notas da crítica e dos usuários, descubra se o jogo é dublado em Português (PT-BR), explore os épicos do PlayStation 2 & 3 e monte sua biblioteca definitiva.
+          </p>
+          
+          <!-- Search Bar in Hero -->
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+              <input type="text" id="hero-search" oninput="handleQuickSearch(this.value)" placeholder="Buscar por título, gênero (ex: God of War, RPG)..." class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-gray-900/90 border border-gray-700 text-white placeholder-gray-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 text-sm transition">
+            </div>
+            <button onclick="switchTab('catalog')" class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 font-bold text-sm text-white flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/40 transition">
+              <i class="fa-solid fa-sliders"></i> Ver Todos com Filtros
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HIGHLIGHT: ERA DE OURO PS2 & PS3 BANNER -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🏆</span>
+            <h2 class="text-xl sm:text-2xl font-bold font-heading text-white">Era de Ouro: Clássicos PS2 & PS3</h2>
+          </div>
+          <button onclick="switchTab('retro')" class="text-xs sm:text-sm text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1">
+            Ver Todos <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+        <div id="retro-home-carousel" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- TOP CRITIC SCORED GAMES -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">⭐</span>
+            <h2 class="text-xl sm:text-2xl font-bold font-heading text-white">Mais Bem Avaliados pela Crítica</h2>
+          </div>
+          <button onclick="applyFilterAndGo('sort', 'critic_desc')" class="text-xs sm:text-sm text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1">
+            Ver Ranking Completo <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+        <div id="top-critic-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- GAMES WITH PT-BR VOICE DUBBING -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🇧🇷</span>
+            <h2 class="text-xl sm:text-2xl font-bold font-heading text-white">Destaques 100% Dublados em Português</h2>
+          </div>
+          <button onclick="applyFilterAndGo('language', 'Dublado PT-BR')" class="text-xs sm:text-sm text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
+            Filtrar Todos Dublados <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+        <div id="ptbr-dubbed-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TAB 2: FULL CATALOG WITH ADVANCED FILTERS -->
+    <div id="tab-catalog" class="tab-content hidden space-y-6">
+      
+      <!-- Filter Controls Panel -->
+      <div class="glass-card rounded-2xl p-5 border border-gray-800 space-y-4 shadow-xl">
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+            <input type="text" id="catalog-search" oninput="updateCatalogFilter()" placeholder="Pesquisar por título, desenvolvedora, gênero..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-900 border border-gray-700 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-indigo-500">
+          </div>
+          <button onclick="resetFilters()" class="px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-semibold flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-arrow-rotate-left"></i> Limpar Filtros
+          </button>
+        </div>
+
+        <!-- Filter Chips Row 1: Platforms -->
+        <div class="space-y-1.5">
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+            <i class="fa-solid fa-gamepad text-indigo-400"></i> Plataforma
+          </label>
+          <div id="platform-chips" class="flex flex-wrap gap-2 text-xs">
+            <!-- Buttons generated dynamically -->
+          </div>
+        </div>
+
+        <!-- Filter Chips Row 2: Languages & Localization (PT-BR, English, etc.) -->
+        <div class="space-y-1.5">
+          <label class="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+            <i class="fa-solid fa-language text-emerald-400"></i> Idiomas & Dublagens
+          </label>
+          <div id="language-chips" class="flex flex-wrap gap-2 text-xs">
+            <!-- Buttons generated dynamically -->
+          </div>
+        </div>
+
+        <!-- Filter Chips Row 3: Genres & Age Rating & Sort -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 border-t border-gray-800/80">
+          <div>
+            <label class="text-xs font-bold text-gray-400 block mb-1">Gênero</label>
+            <select id="genre-select" onchange="updateCatalogFilter()" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-indigo-500">
+              <option value="Todos">Todos os Gêneros</option>
+              <option value="RPG">RPG</option>
+              <option value="Ação">Ação</option>
+              <option value="Aventura">Aventura</option>
+              <option value="Terror">Terror</option>
+              <option value="Indie">Indie</option>
+              <option value="Luta">Luta</option>
+              <option value="Corrida">Corrida</option>
+              <option value="FPS">FPS / Tiro</option>
+              <option value="Estratégia">Estratégia</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-gray-400 block mb-1">Classificação Etária</label>
+            <select id="age-select" onchange="updateCatalogFilter()" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-indigo-500">
+              <option value="Todos">Todas as Idades</option>
+              <option value="Livre">Livre (Todos)</option>
+              <option value="10+">10+</option>
+              <option value="12+">12+</option>
+              <option value="14+">14+</option>
+              <option value="16+">16+</option>
+              <option value="18+">18+ (Adulto)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-gray-400 block mb-1">Ordenar Por</label>
+            <select id="sort-select" onchange="updateCatalogFilter()" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-indigo-500">
+              <option value="critic_desc">⭐ Maior Nota da Crítica (Metascore)</option>
+              <option value="user_desc">👥 Maior Nota dos Usuários</option>
+              <option value="title_asc">🔤 Ordem Alfabética (A-Z)</option>
+              <option value="newest">📅 Lançamentos Mais Recentes</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Results Header -->
+      <div class="flex items-center justify-between text-sm text-gray-400">
+        <div>Exibindo <span id="filtered-count" class="font-bold text-white">0</span> jogos encontrados</div>
+      </div>
+
+      <!-- Games Grid -->
+      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+    </div>
+
+    <!-- TAB 3: PS2 & PS3 RETRO GOLDEN ERA -->
+    <div id="tab-retro" class="tab-content hidden space-y-6">
+      
+      <!-- Retro Header Hero -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 border border-blue-500/30 p-6 sm:p-8 shadow-2xl">
+        <div class="flex flex-col sm:flex-row items-center gap-6">
+          <div class="text-6xl sm:text-7xl">🎮</div>
+          <div class="space-y-2 text-center sm:text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/40 text-xs font-bold uppercase">
+              Gerações Históricas do PlayStation
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold font-heading text-white">
+              Clássicos Eternos do PS2 & PS3
+            </h2>
+            <p class="text-gray-300 text-sm max-w-2xl">
+              Reviva as lendas que marcaram época: GTA San Andreas, God of War, The Last of Us, Metal Gear Solid, Shadow of the Colossus, Bully, Black e muito mais.
+            </p>
+          </div>
+        </div>
+
+        <!-- Retro Sub-Filters -->
+        <div class="mt-6 pt-4 border-t border-gray-800 flex flex-wrap gap-2 justify-center sm:justify-start">
+          <button onclick="setRetroFilter('all')" id="btn-retro-all" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white transition">Todos PS2 & PS3</button>
+          <button onclick="setRetroFilter('PS2')" id="btn-retro-ps2" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition">🕹️ Apenas PlayStation 2</button>
+          <button onclick="setRetroFilter('PS3')" id="btn-retro-ps3" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition">💿 Apenas PlayStation 3</button>
+        </div>
+      </div>
+
+      <!-- Retro Games Grid -->
+      <div id="retro-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated via JS -->
+      </div>
+
+    </div>
+
+    <!-- TAB 4: USER LIBRARY & BACKLOG -->
+    <div id="tab-library" class="tab-content hidden space-y-6">
+      
+      <!-- Library Overview Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-4 border border-rose-500/20 flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <div>
+            <div id="count-favorites" class="text-2xl font-black text-white">0</div>
+            <div class="text-xs text-gray-400 font-medium">Favoritos</div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 border border-cyan-500/20 flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-gamepad"></i>
+          </div>
+          <div>
+            <div id="count-playing" class="text-2xl font-black text-white">0</div>
+            <div class="text-xs text-gray-400 font-medium">Jogando Agora</div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 border border-emerald-500/20 flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+          <div>
+            <div id="count-finished" class="text-2xl font-black text-white">0</div>
+            <div class="text-xs text-gray-400 font-medium">Zerados</div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 border border-amber-500/20 flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-bookmark"></i>
+          </div>
+          <div>
+            <div id="count-backlog" class="text-2xl font-black text-white">0</div>
+            <div class="text-xs text-gray-400 font-medium">Quero Jogar</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Library Tab Category Selector -->
+      <div class="flex flex-wrap gap-2 border-b border-gray-800 pb-3">
+        <button onclick="setLibraryTab('all')" id="lib-tab-all" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">Todos Salvos</button>
+        <button onclick="setLibraryTab('favorite')" id="lib-tab-favorite" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition">❤️ Favoritos</button>
+        <button onclick="setLibraryTab('playing')" id="lib-tab-playing" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition">🎮 Jogando</button>
+        <button onclick="setLibraryTab('finished')" id="lib-tab-finished" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition">🏆 Zerados</button>
+        <button onclick="setLibraryTab('backlog')" id="lib-tab-backlog" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition">📌 Lista de Desejos</button>
+      </div>
+
+      <!-- Library Grid -->
+      <div id="library-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION BAR -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 glass-card border-t border-gray-800 px-4 py-2 flex items-center justify-around">
+    <button onclick="switchTab('home')" class="mobile-nav-btn flex flex-col items-center gap-1 text-indigo-400 text-xs font-semibold py-1">
+      <i class="fa-solid fa-house text-lg"></i>
+      <span>Início</span>
+    </button>
+    <button onclick="switchTab('catalog')" class="mobile-nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-white text-xs font-semibold py-1">
+      <i class="fa-solid fa-layer-group text-lg"></i>
+      <span>Catálogo</span>
+    </button>
+    <button onclick="switchTab('retro')" class="mobile-nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-white text-xs font-semibold py-1">
+      <i class="fa-solid fa-trophy text-amber-400 text-lg"></i>
+      <span>PS2/PS3</span>
+    </button>
+    <button onclick="switchTab('library')" class="mobile-nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-white text-xs font-semibold py-1">
+      <i class="fa-solid fa-bookmark text-cyan-400 text-lg"></i>
+      <span>Biblioteca</span>
+    </button>
+  </div>
+
+  <!-- GAME DETAIL MODAL -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div class="relative w-full max-w-3xl my-8 bg-gray-900 border border-gray-700 rounded-3xl overflow-hidden shadow-2xl space-y-0 animate-in fade-in zoom-in-95 duration-200">
+      
+      <!-- Modal Header Banner -->
+      <div id="modal-banner" class="relative h-56 p-6 flex flex-col justify-between overflow-hidden">
+        <button onclick="closeDetailModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center backdrop-blur-md transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="flex items-center gap-2">
+          <span id="modal-age-badge" class="px-2.5 py-1 rounded-lg bg-red-600/90 text-white font-black text-xs">18+</span>
+          <span id="modal-genre-badge" class="px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md text-gray-200 text-xs font-semibold">RPG</span>
+        </div>
+        <div class="flex items-end justify-between">
+          <div class="flex items-center gap-3">
+            <span id="modal-emoji" class="text-4xl sm:text-5xl drop-shadow-md">🎮</span>
+            <div>
+              <h3 id="modal-title" class="text-xl sm:text-3xl font-black font-heading text-white drop-shadow-md leading-tight">Título do Jogo</h3>
+              <div id="modal-dev" class="text-xs sm:text-sm text-gray-200 font-medium drop-shadow">Desenvolvedora • 2024</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Body Content -->
+      <div class="p-6 space-y-6 max-h-[70vh] overflow-y-auto custom-scrollbar">
+
+        <!-- Score Badges & Quick Action Row -->
+        <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-gray-800/60 border border-gray-700/60">
+          <div class="flex items-center gap-4">
+            <!-- Metacritic Critic Score -->
+            <div class="flex items-center gap-2">
+              <div id="modal-critic-score" class="w-12 h-12 rounded-xl bg-emerald-600 font-black text-white text-lg flex items-center justify-center shadow-lg">95</div>
+              <div>
+                <div class="text-xs font-bold text-gray-300">Metascore</div>
+                <div class="text-[10px] text-gray-400">Nota da Crítica</div>
+              </div>
+            </div>
+            <!-- User Score -->
+            <div class="flex items-center gap-2">
+              <div id="modal-user-score" class="w-12 h-12 rounded-xl bg-indigo-600 font-black text-white text-lg flex items-center justify-center shadow-lg">9.3</div>
+              <div>
+                <div class="text-xs font-bold text-gray-300">Nota Usuários</div>
+                <div class="text-[10px] text-gray-400">Baseado em votos</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Library Action Toggle Buttons -->
+          <div id="modal-library-actions" class="flex flex-wrap items-center gap-2">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- HIGHLIGHT: COMPLETE LOCALIZATION / IDIOMAS SECTION -->
+        <div class="p-5 rounded-2xl bg-gray-800/40 border border-gray-700 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-indigo-600/20 text-indigo-400 flex items-center justify-center">
+                <i class="fa-solid fa-language text-lg"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">🌐 Idiomas & Localização</h4>
+                <p class="text-[11px] text-gray-400">Dublagem oficial, legendas e menus disponíveis</p>
+              </div>
+            </div>
+            <div id="modal-ptbr-badge" class="px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <!-- PT-BR Status -->
+            </div>
+          </div>
+
+          <!-- 1. Voice Audio / Dublagem -->
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold text-rose-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-microphone"></i> 🎙️ Dublagem & Áudio (Vozes Faladas):
+            </div>
+            <div id="modal-audio-langs" class="flex flex-wrap gap-2">
+              <!-- Audio Lang Chips -->
+            </div>
+          </div>
+
+          <!-- 2. Subtitles & Interface -->
+          <div class="space-y-1.5 pt-2 border-t border-gray-700/60">
+            <div class="text-xs font-bold text-cyan-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-closed-captioning"></i> 💬 Legendas & Textos de Menus:
+            </div>
+            <div id="modal-sub-langs" class="flex flex-wrap gap-2">
+              <!-- Subtitle Lang Chips -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Description & Platforms -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-indigo-400"></i> Sobre o Jogo
+          </h4>
+          <p id="modal-description" class="text-sm text-gray-300 leading-relaxed"></p>
+          
+          <div class="pt-2">
+            <span class="text-xs font-bold text-gray-400 block mb-1">Plataformas Disponíveis:</span>
+            <div id="modal-platforms" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Community Comments / Reviews -->
+        <div class="space-y-4 pt-4 border-t border-gray-800">
+          <h4 class="text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-comments text-cyan-400"></i> Comentários & Avaliações da Comunidade
+          </h4>
+
+          <!-- Add Comment Form -->
+          <div class="flex gap-2">
+            <input type="text" id="new-comment-input" placeholder="Escreva sua opinião sobre este jogo..." class="flex-1 px-4 py-2.5 rounded-xl bg-gray-800 border border-gray-700 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-indigo-500">
+            <button onclick="addModalComment()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-paper-plane"></i> Enviar
+            </button>
+          </div>
+
+          <!-- Comments List -->
+          <div id="modal-comments-list" class="space-y-2.5 max-h-48 overflow-y-auto custom-scrollbar">
+            <!-- Dynamic comments -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ROLETA GAMER MODAL -->
+  <div id="roulette-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="relative w-full max-w-md bg-gray-900 border border-purple-500/50 rounded-3xl p-6 text-center space-y-6 shadow-2xl">
+      <button onclick="closeRouletteModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-800 text-gray-300 hover:text-white flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="space-y-2">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-purple-600 to-pink-600 flex items-center justify-center text-3xl text-white shadow-lg shadow-purple-900/50">
+          <i class="fa-solid fa-dice"></i>
+        </div>
+        <h3 class="text-2xl font-black font-heading text-white">Roleta Gamer</h3>
+        <p class="text-xs text-gray-400">Em dúvida do que jogar hoje? Deixe o destino escolher!</p>
+      </div>
+
+      <div id="roulette-display" class="p-6 rounded-2xl bg-gray-800/80 border border-gray-700 min-h-[140px] flex flex-col items-center justify-center space-y-2">
+        <span id="roulette-emoji" class="text-5xl">🎲</span>
+        <h4 id="roulette-game-title" class="text-lg font-bold text-white">Girar a Roleta</h4>
+        <span id="roulette-genre" class="text-xs text-gray-400">Clique no botão abaixo</span>
+      </div>
+
+      <div class="flex gap-3">
+        <button onclick="spinRoulette()" id="btn-spin" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 font-bold text-sm text-white shadow-lg shadow-purple-900/50 transition active:scale-95 flex items-center justify-center gap-2">
+          <i class="fa-solid fa-rotate"></i> Girar Roleta!
+        </button>
+        <button onclick="openRouletteGameDetail()" id="btn-view-roulette" class="hidden px-4 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition">
+          Ver Jogo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD GAME MODAL -->
+  <div id="add-game-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div class="relative w-full max-w-lg my-8 bg-gray-900 border border-gray-700 rounded-3xl p-6 space-y-5 shadow-2xl">
+      <button onclick="closeAddGameModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-800 text-gray-300 hover:text-white flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div>
+        <h3 class="text-xl font-bold font-heading text-white flex items-center gap-2">
+          <i class="fa-solid fa-plus-circle text-indigo-400"></i> Cadastrar Novo Jogo
+        </h3>
+        <p class="text-xs text-gray-400">Adicione títulos com informações de dublagens e notas.</p>
+      </div>
+
+      <form id="add-game-form" onsubmit="submitNewGame(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-gray-300 mb-1">Título do Jogo *</label>
+          <input type="text" id="add-title" required placeholder="Ex: Black Myth: Wukong" class="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-indigo-500">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-gray-300 mb-1">Gênero Principal</label>
+            <select id="add-genre" class="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white">
+              <option>RPG</option><option>Ação</option><option>Aventura</option><option>Terror</option><option>Indie</option><option>Luta</option><option>Corrida</option><option>FPS</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-gray-300 mb-1">Classificação Etária</label>
+            <select id="add-age" class="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white">
+              <option>Livre</option><option>10+</option><option>12+</option><option>14+</option><option>16+</option><option selected>18+</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-gray-300 mb-1">Plataformas (separadas por vírgula)</label>
+          <input type="text" id="add-platforms" value="PC, PlayStation 5, Xbox Series X/S" class="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white">
+        </div>
+
+        <!-- Audio and Subtitle Languages -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-rose-400 mb-1">🎙️ Idiomas com Dublagem</label>
+            <input type="text" id="add-audio-langs" value="Português (Brasil), Inglês" placeholder="Ex: Português (Brasil), Inglês" class="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white">
+          </div>
+          <div>
+            <label class="block font-bold text-cyan-400 mb-1">💬 Legendas & Menus</label>
+            <input type="text" id="add-sub-langs" value="Português (Brasil), Inglês, Espanhol" placeholder="Ex: Português (Brasil), Inglês" class="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-gray-300 mb-1">Nota da Crítica (0-100)</label>
+            <input type="number" id="add-critic" min="0" max="100" value="88" class="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white">
+          </div>
+          <div>
+            <label class="block font-bold text-gray-300 mb-1">Nota Usuários (0-10)</label>
+            <input type="number" id="add-user" step="0.1" min="0" max="10" value="8.9" class="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-gray-300 mb-1">Sinopse / Descrição</label>
+          <textarea id="add-desc" rows="3" placeholder="Breve resumo da história e gameplay..." class="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-bold text-white text-sm shadow-lg shadow-indigo-600/40 transition">
+          Salvar Jogo no Catálogo
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC & DATABASE -->
+  <script>
+    // INITIAL COMPREHENSIVE GAMES DATASET
+    const INITIAL_GAMES = [
+      {
+        id: 1,
+        title: "Elden Ring: Shadow of the Erdtree",
+        genre: "RPG",
+        subGenres: "Soulslike, Mundo Aberto, Fantasia Sombria",
+        criticScore: 95,
+        userScore: 9.3,
+        ageRating: "18+",
+        platforms: "PC, PlayStation 5, Xbox Series X/S, Steam Deck",
+        releaseDate: "2024",
+        developer: "FromSoftware",
+        description: "Uma obra-prima do RPG de ação em mundo aberto. Conduzido pela misteriosa Empyrean Miquella na Terra das Sombras.",
+        coverGradientStart: "#D97706",
+        coverGradientEnd: "#78350F",
+        iconEmoji: "🗡️",
+        audioLanguages: "Inglês, Japonês",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Italiano, Japonês, Chinês"
+      },
+      {
+        id: 2,
+        title: "Baldur's Gate 3",
+        genre: "RPG",
+        subGenres: "CRPG, Turnos, Fantasia D&D",
+        criticScore: 96,
+        userScore: 9.1,
+        ageRating: "18+",
+        platforms: "PC, PlayStation 5, Xbox Series X/S, Steam Deck",
+        releaseDate: "2023",
+        developer: "Larian Studios",
+        description: "Reúna seu grupo e retorne aos Reinos Esquecidos em uma narrativa profunda de escolhas, companheirismo e liberdade total.",
+        coverGradientStart: "#9333EA",
+        coverGradientEnd: "#4C1D95",
+        iconEmoji: "🎲",
+        audioLanguages: "Inglês",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Italiano, Japonês, Russo"
+      },
+      {
+        id: 3,
+        title: "God of War Ragnarök",
+        genre: "Ação",
+        subGenres: "Aventura, Hack and Slash, Mitologia Nórdica",
+        criticScore: 94,
+        userScore: 8.9,
+        ageRating: "18+",
+        platforms: "PlayStation 5, PlayStation 4, PC",
+        releaseDate: "2022",
+        developer: "Santa Monica Studio",
+        description: "Kratos e Atreus embarcam em uma jornada mítica pelos Nove Reinos com dublagem impecável em português do Brasil.",
+        coverGradientStart: "#2563EB",
+        coverGradientEnd: "#1E3A8A",
+        iconEmoji: "🪓",
+        audioLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Italiano, Japonês",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Italiano, Japonês"
+      },
+      {
+        id: 4,
+        title: "The Last of Us Part I / Remaster",
+        genre: "Ação",
+        subGenres: "Sobrevivência, Narrativa, Zumbis",
+        criticScore: 95,
+        userScore: 9.2,
+        ageRating: "18+",
+        platforms: "PlayStation 5, PlayStation 4, PlayStation 3, PC",
+        releaseDate: "2013/2022",
+        developer: "Naughty Dog",
+        description: "Joel e Ellie atravessam os EUA devastados por uma infecção fúngica. Totalmente dublado em português com atuações consagradas.",
+        coverGradientStart: "#059669",
+        coverGradientEnd: "#022C22",
+        iconEmoji: "🌿",
+        audioLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Italiano",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Italiano"
+      },
+      {
+        id: 5,
+        title: "The Witcher 3: Wild Hunt",
+        genre: "RPG",
+        subGenres: "Mundo Aberto, Fantasia Medieval",
+        criticScore: 93,
+        userScore: 9.4,
+        ageRating: "18+",
+        platforms: "PC, PlayStation 5, PlayStation 4, Xbox Series X/S, Nintendo Switch",
+        releaseDate: "2015",
+        developer: "CD Projekt RED",
+        description: "Você é Geralt de Rívia, caçador de monstros. Dublagem brasileira lendária e centenas de horas de conteúdo fantástico.",
+        coverGradientStart: "#DC2626",
+        coverGradientEnd: "#7F1D1D",
+        iconEmoji: "🐺",
+        audioLanguages: "Português (Brasil), Inglês, Polonês, Alemão, Francês, Japonês",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Italiano, Russo"
+      },
+      {
+        id: 6,
+        title: "Red Dead Redemption 2",
+        genre: "Ação",
+        subGenres: "Faroeste, Mundo Aberto, Narrativa",
+        criticScore: 97,
+        userScore: 9.0,
+        ageRating: "18+",
+        platforms: "PC, PlayStation 4, PlayStation 5, Xbox Series X/S",
+        releaseDate: "2018",
+        developer: "Rockstar Games",
+        description: "A vida de Arthur Morgan e a gangue Van der Linde no crepúsculo do Velho Oeste americano.",
+        coverGradientStart: "#B91C1C",
+        coverGradientEnd: "#450A0A",
+        iconEmoji: "🤠",
+        audioLanguages: "Inglês",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Italiano, Japonês, Chinês"
+      },
+      {
+        id: 7,
+        title: "Grand Theft Auto: San Andreas",
+        genre: "Ação",
+        subGenres: "Mundo Aberto, Crime, PS2 Clássico",
+        criticScore: 95,
+        userScore: 9.5,
+        ageRating: "18+",
+        platforms: "PlayStation 2, PC, PlayStation 3, PlayStation 4",
+        releaseDate: "2004",
+        developer: "Rockstar North",
+        description: "O maior clássico do PlayStation 2! CJ retorna a Los Santos em uma jornada inesquecível pelo estado de San Andreas.",
+        coverGradientStart: "#D97706",
+        coverGradientEnd: "#78350F",
+        iconEmoji: "🚗",
+        audioLanguages: "Inglês",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Italiano"
+      },
+      {
+        id: 8,
+        title: "God of War II",
+        genre: "Ação",
+        subGenres: "Hack and Slash, Mitologia Grega, PS2",
+        criticScore: 93,
+        userScore: 9.3,
+        ageRating: "18+",
+        platforms: "PlayStation 2, PlayStation 3",
+        releaseDate: "2007",
+        developer: "Santa Monica Studio",
+        description: "Kratos desafia os próprios Deuses do Olimpo e as Irmãs do Destino no ápice gráfico do PlayStation 2.",
+        coverGradientStart: "#DC2626",
+        coverGradientEnd: "#991B1B",
+        iconEmoji: "⚡",
+        audioLanguages: "Inglês",
+        subtitleLanguages: "Inglês, Espanhol, Francês, Alemão, Italiano"
+      },
+      {
+        id: 9,
+        title: "Shadow of the Colossus",
+        genre: "Aventura",
+        subGenres: "Mítico, Chefes Épicos, PS2",
+        criticScore: 91,
+        userScore: 9.4,
+        ageRating: "12+",
+        platforms: "PlayStation 2, PlayStation 3, PlayStation 4",
+        releaseDate: "2005",
+        developer: "Team Ico",
+        description: "Wander e Agro cavalgam pelas Terras Proibidas para derrotar 16 colossos majestosos e ressuscitar Mono.",
+        coverGradientStart: "#059669",
+        coverGradientEnd: "#064E3B",
+        iconEmoji: "🗿",
+        audioLanguages: "Língua Fictícia (Original)",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Italiano, Japonês"
+      },
+      {
+        id: 10,
+        title: "Metal Gear Solid 3: Snake Eater",
+        genre: "Ação",
+        subGenres: "Furtividade, Guerra Fria, PS2",
+        criticScore: 91,
+        userScore: 9.5,
+        ageRating: "18+",
+        platforms: "PlayStation 2, PlayStation 3, PC, PS5",
+        releaseDate: "2004",
+        developer: "Konami / Kojima Productions",
+        description: "Naked Snake infiltra-se na selva soviética durante a Guerra Fria em uma das melhores histórias dos videogames.",
+        coverGradientStart: "#15803D",
+        coverGradientEnd: "#14532D",
+        iconEmoji: "🐍",
+        audioLanguages: "Inglês, Japonês",
+        subtitleLanguages: "Inglês, Espanhol, Francês, Alemão, Italiano, Japonês"
+      },
+      {
+        id: 11,
+        title: "Need for Speed: Most Wanted (2005)",
+        genre: "Corrida",
+        subGenres: "Tuning, Blacklist, Perseguição Policial",
+        criticScore: 82,
+        userScore: 9.1,
+        ageRating: "10+",
+        platforms: "PlayStation 2, PC, Xbox 360",
+        releaseDate: "2005",
+        developer: "EA Black Box",
+        description: "O BMW M3 GTR, a Blacklist de 15 pilotos e as perseguições policiais mais insanas da história das corridas arcade.",
+        coverGradientStart: "#EA580C",
+        coverGradientEnd: "#7C2D12",
+        iconEmoji: "🏎️",
+        audioLanguages: "Inglês",
+        subtitleLanguages: "Inglês, Espanhol, Francês, Alemão, Italiano"
+      },
+      {
+        id: 12,
+        title: "Dragon Ball Z: Budokai Tenkaichi 3",
+        genre: "Luta",
+        subGenres: "Anime 3D, PS2 Favorito, +160 Lutadores",
+        criticScore: 73,
+        userScore: 9.2,
+        ageRating: "10+",
+        platforms: "PlayStation 2, Nintendo Wii",
+        releaseDate: "2007",
+        developer: "Spike",
+        description: "Mais de 160 personagens de Dragon Ball Z, GT e Filmes em batalhas aéreas e destrutivas lendárias de PS2.",
+        coverGradientStart: "#F59E0B",
+        coverGradientEnd: "#B45309",
+        iconEmoji: "💥",
+        audioLanguages: "Japonês, Inglês",
+        subtitleLanguages: "Inglês, Espanhol, Francês, Alemão, Italiano"
+      },
+      {
+        id: 13,
+        title: "God of War III",
+        genre: "Ação",
+        subGenres: "Hack and Slash, Olimpo, PS3 Clássico",
+        criticScore: 92,
+        userScore: 9.0,
+        ageRating: "18+",
+        platforms: "PlayStation 3, PlayStation 4",
+        releaseDate: "2010",
+        developer: "Santa Monica Studio",
+        description: "No final, restará apenas o Caos! A destruição do Monte Olimpo e o embate final contra Zeus no PS3.",
+        coverGradientStart: "#B91C1C",
+        coverGradientEnd: "#450A0A",
+        iconEmoji: "⚔️",
+        audioLanguages: "Inglês, Português (Europeu), Espanhol, Francês, Alemão, Italiano",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Italiano"
+      },
+      {
+        id: 14,
+        title: "Uncharted 2: Among Thieves",
+        genre: "Aventura",
+        subGenres: "Cinemático, Caça ao Tesouro, PS3",
+        criticScore: 96,
+        userScore: 9.1,
+        ageRating: "16+",
+        platforms: "PlayStation 3, PlayStation 4",
+        releaseDate: "2009",
+        developer: "Naughty Dog",
+        description: "Nathan Drake busca a Pedra Cintamani e a mítica cidade de Shambhala numa montanha-russa cinematográfica.",
+        coverGradientStart: "#2563EB",
+        coverGradientEnd: "#1E3A8A",
+        iconEmoji: "🧭",
+        audioLanguages: "Inglês, Português (Brasil - Remaster), Espanhol, Francês",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Italiano"
+      },
+      {
+        id: 15,
+        title: "Cyberpunk 2077: Phantom Liberty",
+        genre: "RPG",
+        subGenres: "Cyberpunk, Distopia, Tiro em 1ª Pessoa",
+        criticScore: 89,
+        userScore: 8.8,
+        ageRating: "18+",
+        platforms: "PC, PlayStation 5, Xbox Series X/S",
+        releaseDate: "2023",
+        developer: "CD Projekt RED",
+        description: "V e o espião Solomon Reed em Night City. Dublagem brasileira excepcional e cheia de gírias locais.",
+        coverGradientStart: "#EAB308",
+        coverGradientEnd: "#713F12",
+        iconEmoji: "🦾",
+        audioLanguages: "Português (Brasil), Inglês, Japonês, Espanhol, Francês, Alemão",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Italiano, Japonês"
+      },
+      {
+        id: 16,
+        title: "Bully (Canis Canem Edit)",
+        genre: "Ação",
+        subGenres: "Escola, Mundo Aberto, PS2 Clássico",
+        criticScore: 87,
+        userScore: 9.0,
+        ageRating: "16+",
+        platforms: "PlayStation 2, PC, Xbox 360",
+        releaseDate: "2006",
+        developer: "Rockstar Vancouver",
+        description: "Jimmy Hopkins conquista as facções da Bullworth Academy: nerds, valentões, ricaços, greasers e atletas.",
+        coverGradientStart: "#3B82F6",
+        coverGradientEnd: "#1E40AF",
+        iconEmoji: "🏫",
+        audioLanguages: "Inglês",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão"
+      }
+    ];
+
+    // APPLICATION STATE
+    let allGames = [];
+    let userLibrary = JSON.parse(localStorage.getItem('estilo_gamer_library') || '{}');
+    let customComments = JSON.parse(localStorage.getItem('estilo_gamer_comments') || '{}');
+    let currentTab = 'home';
+    let selectedPlatform = 'Todos';
+    let selectedLanguage = 'Todos';
+    let currentRetroFilter = 'all';
+    let currentLibraryTab = 'all';
+    let activeModalGame = null;
+    let rouletteGame = null;
+
+    // INITIALIZATION
+    function init() {
+      const storedGames = localStorage.getItem('estilo_gamer_custom_games');
+      if (storedGames) {
+        try {
+          allGames = [...INITIAL_GAMES, ...JSON.parse(storedGames)];
+        } catch (e) {
+          allGames = [...INITIAL_GAMES];
+        }
+      } else {
+        allGames = [...INITIAL_GAMES];
+      }
+
+      renderPlatformChips();
+      renderLanguageChips();
+      renderHome();
+      renderCatalog();
+      renderRetro();
+      renderLibrary();
+      updateLibraryBadge();
+    }
+
+    // TAB NAVIGATION
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      // Update Desktop Nav UI
+      document.querySelectorAll('.nav-btn').forEach(el => {
+        el.classList.remove('bg-indigo-600', 'text-white');
+        el.classList.add('text-gray-300', 'hover:bg-gray-800');
+      });
+      const activeNav = document.getElementById('nav-' + tabId);
+      if (activeNav) {
+        activeNav.classList.remove('text-gray-300', 'hover:bg-gray-800');
+        activeNav.classList.add('bg-indigo-600', 'text-white');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // HELPER: FLAG GENERATOR
+    function getLangFlag(lang) {
+      const l = lang.toLowerCase();
+      if (l.includes('português') || l.includes('brasil') || l.includes('pt-br')) return '🇧🇷';
+      if (l.includes('inglês') || l.includes('english')) return '🇺🇸';
+      if (l.includes('japonês') || l.includes('japanese')) return '🇯🇵';
+      if (l.includes('espanhol') || l.includes('spanish')) return '🇪🇸';
+      if (l.includes('francês') || l.includes('french')) return '🇫🇷';
+      if (l.includes('alemão') || l.includes('german')) return '🇩🇪';
+      if (l.includes('italiano') || l.includes('italian')) return '🇮🇹';
+      return '🌐';
+    }
+
+    // CHECK PT-BR LOCALIZATION
+    function checkPtBrStatus(game) {
+      const hasVoice = game.audioLanguages && game.audioLanguages.toLowerCase().includes('português');
+      const hasSub = (game.subtitleLanguages && game.subtitleLanguages.toLowerCase().includes('português')) ||
+                     (game.languages && game.languages.toLowerCase().includes('português'));
+      return {
+        hasVoice,
+        hasSub,
+        isFull: hasVoice && hasSub
+      };
+    }
+
+    // RENDER FILTER CHIPS
+    function renderPlatformChips() {
+      const platforms = ["Todos", "PC", "PlayStation 5", "PlayStation 4", "PlayStation 3", "PlayStation 2", "Xbox Series X/S", "Nintendo Switch", "Steam Deck"];
+      const container = document.getElementById('platform-chips');
+      container.innerHTML = platforms.map(p => `
+        <button onclick="setPlatformFilter('${p}')" class="px-3 py-1.5 rounded-lg border transition ${selectedPlatform === p ? 'bg-indigo-600 border-indigo-500 text-white font-bold' : 'bg-gray-900 border-gray-700 text-gray-400 hover:text-gray-200'}">
+          ${p}
+        </button>
+      `).join('');
+    }
+
+    function renderLanguageChips() {
+      const langs = [
+        { id: "Todos", label: "Todos os Idiomas" },
+        { id: "Dublado PT-BR", label: "🇧🇷 Dublado PT-BR" },
+        { id: "Legendas PT-BR", label: "🇧🇷 Legendas PT-BR" },
+        { id: "100% PT-BR", label: "✨ 100% PT-BR" },
+        { id: "Inglês", label: "🇺🇸 Inglês" },
+        { id: "Japonês", label: "🇯🇵 Japonês" }
+      ];
+      const container = document.getElementById('language-chips');
+      container.innerHTML = langs.map(l => `
+        <button onclick="setLanguageFilter('${l.id}')" class="px-3 py-1.5 rounded-lg border transition ${selectedLanguage === l.id ? 'bg-emerald-600 border-emerald-500 text-white font-bold' : 'bg-gray-900 border-gray-700 text-gray-400 hover:text-gray-200'}">
+          ${l.label}
+        </button>
+      `).join('');
+    }
+
+    function setPlatformFilter(p) {
+      selectedPlatform = p;
+      renderPlatformChips();
+      updateCatalogFilter();
+    }
+
+    function setLanguageFilter(l) {
+      selectedLanguage = l;
+      renderLanguageChips();
+      updateCatalogFilter();
+    }
+
+    function resetFilters() {
+      document.getElementById('catalog-search').value = '';
+      document.getElementById('genre-select').value = 'Todos';
+      document.getElementById('age-select').value = 'Todos';
+      document.getElementById('sort-select').value = 'critic_desc';
+      selectedPlatform = 'Todos';
+      selectedLanguage = 'Todos';
+      renderPlatformChips();
+      renderLanguageChips();
+      updateCatalogFilter();
+    }
+
+    // GAME CARD HTML COMPONENT
+    function createGameCardHTML(game) {
+      const pt = checkPtBrStatus(game);
+      const isFav = userLibrary[game.id] === 'favorite';
+      const status = userLibrary[game.id];
+
+      let langBadge = '';
+      if (pt.isFull || pt.hasVoice) {
+        langBadge = `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold">🇧🇷 Dublado PT-BR</span>`;
+      } else if (pt.hasSub) {
+        langBadge = `<span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 text-[10px] font-bold">🇧🇷 Legendas PT-BR</span>`;
+      } else {
+        langBadge = `<span class="px-2 py-0.5 rounded bg-gray-800 text-gray-400 border border-gray-700 text-[10px] font-medium">🌐 Áudio Original</span>`;
+      }
+
+      return `
+        <div class="glass-card rounded-2xl overflow-hidden border border-gray-800 hover:border-indigo-500/50 transition duration-300 flex flex-col group cursor-pointer shadow-lg hover:shadow-indigo-500/10" onclick="openDetailModal(${game.id})">
+          
+          <!-- Card Top Gradient Banner -->
+          <div class="h-32 p-4 flex flex-col justify-between relative overflow-hidden" style="background: linear-gradient(135deg, ${game.coverGradientStart || '#3B82F6'}, ${game.coverGradientEnd || '#1E3A8A'})">
+            <div class="flex items-center justify-between z-10">
+              <span class="px-2 py-0.5 rounded bg-black/60 backdrop-blur-md text-[10px] font-black text-white">${game.ageRating}</span>
+              <div class="flex items-center gap-1.5">
+                <span class="w-7 h-7 rounded-lg bg-emerald-600/90 text-white font-black text-xs flex items-center justify-center shadow">${game.criticScore}</span>
+                <span class="w-7 h-7 rounded-lg bg-indigo-600/90 text-white font-black text-xs flex items-center justify-center shadow">${game.userScore}</span>
+              </div>
+            </div>
+
+            <div class="flex items-end justify-between z-10">
+              <span class="text-3xl drop-shadow">${game.iconEmoji || '🎮'}</span>
+              <span class="px-2 py-0.5 rounded-full bg-black/50 backdrop-blur-md text-gray-300 text-[10px] font-semibold">${game.genre}</span>
+            </div>
+          </div>
+
+          <!-- Card Content -->
+          <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h4 class="font-bold font-heading text-white text-base group-hover:text-indigo-400 transition leading-snug line-clamp-1">${game.title}</h4>
+              <div class="text-[11px] text-gray-400 mt-0.5">${game.developer} • ${game.releaseDate}</div>
+              <p class="text-xs text-gray-300 line-clamp-2 mt-2 leading-relaxed">${game.description}</p>
+            </div>
+
+            <div class="pt-2 border-t border-gray-800/80 flex items-center justify-between text-xs">
+              <div>${langBadge}</div>
+              <button onclick="event.stopPropagation(); toggleQuickFavorite(${game.id})" class="w-8 h-8 rounded-lg flex items-center justify-center text-sm transition ${isFav ? 'text-rose-500 bg-rose-500/20' : 'text-gray-400 hover:text-rose-400 bg-gray-800/60'}">
+                <i class="fa-${isFav ? 'solid' : 'regular'} fa-heart"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      `;
+    }
+
+    // RENDER HOME PAGE SECTIONS
+    function renderHome() {
+      // 1. Retro PS2 & PS3 Carousel / Grid
+      const retroGames = allGames.filter(g => g.platforms.includes('PlayStation 2') || g.platforms.includes('PlayStation 3')).slice(0, 4);
+      document.getElementById('retro-home-carousel').innerHTML = retroGames.map(createGameCardHTML).join('');
+
+      // 2. Top Critic Scores
+      const topCritic = [...allGames].sort((a, b) => b.criticScore - a.criticScore).slice(0, 6);
+      document.getElementById('top-critic-grid').innerHTML = topCritic.map(createGameCardHTML).join('');
+
+      // 3. PT-BR Dubbed Highlights
+      const ptBrGames = allGames.filter(g => checkPtBrStatus(g).hasVoice).slice(0, 6);
+      document.getElementById('ptbr-dubbed-grid').innerHTML = ptBrGames.map(createGameCardHTML).join('');
+    }
+
+    // RENDER CATALOG WITH ACTIVE FILTERS
+    function updateCatalogFilter() {
+      const q = (document.getElementById('catalog-search').value || '').toLowerCase().trim();
+      const genre = document.getElementById('genre-select').value;
+      const age = document.getElementById('age-select').value;
+      const sort = document.getElementById('sort-select').value;
+
+      let list = allGames.filter(game => {
+        const matchQ = !q || game.title.toLowerCase().includes(q) || game.developer.toLowerCase().includes(q) || (game.subGenres && game.subGenres.toLowerCase().includes(q));
+        const matchGenre = genre === 'Todos' || game.genre === genre;
+        const matchAge = age === 'Todos' || game.ageRating === age;
+        const matchPlatform = selectedPlatform === 'Todos' || game.platforms.includes(selectedPlatform);
+
+        const pt = checkPtBrStatus(game);
+        let matchLang = true;
+        if (selectedLanguage === 'Dublado PT-BR') matchLang = pt.hasVoice;
+        else if (selectedLanguage === 'Legendas PT-BR') matchLang = pt.hasSub;
+        else if (selectedLanguage === '100% PT-BR') matchLang = pt.isFull;
+        else if (selectedLanguage === 'Inglês') matchLang = game.audioLanguages && game.audioLanguages.includes('Inglês');
+        else if (selectedLanguage === 'Japonês') matchLang = game.audioLanguages && game.audioLanguages.includes('Japonês');
+
+        return matchQ && matchGenre && matchAge && matchPlatform && matchLang;
+      });
+
+      // Sorting
+      if (sort === 'critic_desc') list.sort((a, b) => b.criticScore - a.criticScore);
+      else if (sort === 'user_desc') list.sort((a, b) => b.userScore - a.userScore);
+      else if (sort === 'title_asc') list.sort((a, b) => a.title.localeCompare(b.title));
+      else if (sort === 'newest') list.sort((a, b) => (parseInt(b.releaseDate) || 0) - (parseInt(a.releaseDate) || 0));
+
+      document.getElementById('filtered-count').textContent = list.length;
+      document.getElementById('catalog-grid').innerHTML = list.length ? list.map(createGameCardHTML).join('') : `
+        <div class="col-span-full py-12 text-center text-gray-400 space-y-2">
+          <i class="fa-solid fa-gamepad text-4xl text-gray-600"></i>
+          <p class="font-bold text-sm">Nenhum jogo encontrado com os filtros selecionados.</p>
+          <button onclick="resetFilters()" class="text-xs text-indigo-400 hover:underline">Limpar Filtros</button>
+        </div>
+      `;
+    }
+
+    function renderCatalog() {
+      updateCatalogFilter();
+    }
+
+    function handleQuickSearch(val) {
+      document.getElementById('catalog-search').value = val;
+      updateCatalogFilter();
+      switchTab('catalog');
+    }
+
+    function applyFilterAndGo(type, value) {
+      resetFilters();
+      if (type === 'language') {
+        selectedLanguage = value;
+        renderLanguageChips();
+      } else if (type === 'sort') {
+        document.getElementById('sort-select').value = value;
+      }
+      updateCatalogFilter();
+      switchTab('catalog');
+    }
+
+    // RENDER RETRO (PS2 & PS3)
+    function setRetroFilter(filter) {
+      currentRetroFilter = filter;
+      ['all', 'ps2', 'ps3'].forEach(f => {
+        const btn = document.getElementById('btn-retro-' + f);
+        if (f === filter.toLowerCase() || (f === 'all' && filter === 'all')) {
+          btn.classList.remove('bg-gray-800', 'text-gray-300');
+          btn.classList.add('bg-blue-600', 'text-white');
+        } else {
+          btn.classList.remove('bg-blue-600', 'text-white');
+          btn.classList.add('bg-gray-800', 'text-gray-300');
+        }
+      });
+      renderRetro();
+    }
+
+    function renderRetro() {
+      let list = allGames.filter(g => g.platforms.includes('PlayStation 2') || g.platforms.includes('PlayStation 3'));
+      if (currentRetroFilter === 'PS2') list = list.filter(g => g.platforms.includes('PlayStation 2'));
+      if (currentRetroFilter === 'PS3') list = list.filter(g => g.platforms.includes('PlayStation 3'));
+
+      document.getElementById('retro-grid').innerHTML = list.map(createGameCardHTML).join('');
+    }
+
+    // RENDER USER LIBRARY & BACKLOG
+    function setLibraryTab(tab) {
+      currentLibraryTab = tab;
+      ['all', 'favorite', 'playing', 'finished', 'backlog'].forEach(t => {
+        const btn = document.getElementById('lib-tab-' + t);
+        if (t === tab) {
+          btn.classList.remove('bg-gray-800', 'text-gray-300');
+          btn.classList.add('bg-indigo-600', 'text-white');
+        } else {
+          btn.classList.remove('bg-indigo-600', 'text-white');
+          btn.classList.add('bg-gray-800', 'text-gray-300');
+        }
+      });
+      renderLibrary();
+    }
+
+    function renderLibrary() {
+      const savedIds = Object.keys(userLibrary);
+      let list = allGames.filter(g => savedIds.includes(String(g.id)));
+
+      if (currentLibraryTab !== 'all') {
+        list = list.filter(g => userLibrary[g.id] === currentLibraryTab);
+      }
+
+      // Update Counts
+      let fav = 0, playing = 0, finished = 0, backlog = 0;
+      Object.values(userLibrary).forEach(v => {
+        if (v === 'favorite') fav++;
+        if (v === 'playing') playing++;
+        if (v === 'finished') finished++;
+        if (v === 'backlog') backlog++;
+      });
+      document.getElementById('count-favorites').textContent = fav;
+      document.getElementById('count-playing').textContent = playing;
+      document.getElementById('count-finished').textContent = finished;
+      document.getElementById('count-backlog').textContent = backlog;
+
+      document.getElementById('library-grid').innerHTML = list.length ? list.map(createGameCardHTML).join('') : `
+        <div class="col-span-full py-12 text-center text-gray-400 space-y-2">
+          <i class="fa-solid fa-bookmark text-4xl text-gray-600"></i>
+          <p class="font-bold text-sm">Nenhum jogo nesta categoria da sua biblioteca.</p>
+          <p class="text-xs text-gray-500">Abra qualquer jogo no catálogo e clique em Favoritar, Jogando ou Zerado!</p>
+        </div>
+      `;
+    }
+
+    function updateLibraryBadge() {
+      const count = Object.keys(userLibrary).length;
+      document.getElementById('library-count-badge').textContent = count;
+    }
+
+    function toggleQuickFavorite(gameId) {
+      if (userLibrary[gameId] === 'favorite') {
+        delete userLibrary[gameId];
+      } else {
+        userLibrary[gameId] = 'favorite';
+      }
+      localStorage.setItem('estilo_gamer_library', JSON.stringify(userLibrary));
+      updateLibraryBadge();
+      renderHome();
+      renderCatalog();
+      renderRetro();
+      renderLibrary();
+    }
+
+    // GAME DETAIL MODAL
+    function openDetailModal(gameId) {
+      const game = allGames.find(g => g.id === gameId);
+      if (!game) return;
+      activeModalGame = game;
+
+      document.getElementById('modal-banner').style.background = `linear-gradient(135deg, ${game.coverGradientStart || '#3B82F6'}, ${game.coverGradientEnd || '#1E3A8A'})`;
+      document.getElementById('modal-title').textContent = game.title;
+      document.getElementById('modal-dev').textContent = `${game.developer} • ${game.releaseDate}`;
+      document.getElementById('modal-age-badge').textContent = game.ageRating;
+      document.getElementById('modal-genre-badge').textContent = game.genre;
+      document.getElementById('modal-emoji').textContent = game.iconEmoji || '🎮';
+      document.getElementById('modal-critic-score').textContent = game.criticScore;
+      document.getElementById('modal-user-score').textContent = game.userScore;
+      document.getElementById('modal-description').textContent = game.description;
+
+      // PT-BR Badge Banner
+      const pt = checkPtBrStatus(game);
+      const ptBadge = document.getElementById('modal-ptbr-badge');
+      if (pt.isFull || pt.hasVoice) {
+        ptBadge.className = "px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/40";
+        ptBadge.innerHTML = "🇧🇷 100% Dublado PT-BR";
+      } else if (pt.hasSub) {
+        ptBadge.className = "px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 bg-cyan-500/20 text-cyan-400 border border-cyan-500/40";
+        ptBadge.innerHTML = "🇧🇷 Legendado PT-BR";
+      } else {
+        ptBadge.className = "px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 bg-gray-800 text-gray-400 border border-gray-700";
+        ptBadge.innerHTML = "🌐 Áudio Original";
+      }
+
+      // Audio Languages Chips
+      const audioList = (game.audioLanguages || "Inglês").split(',').map(s => s.trim());
+      document.getElementById('modal-audio-langs').innerHTML = audioList.map(l => `
+        <span class="px-2.5 py-1 rounded-lg bg-gray-800 text-xs border border-gray-700 text-gray-200 flex items-center gap-1.5">
+          ${getLangFlag(l)} ${l}
+        </span>
+      `).join('');
+
+      // Subtitle Languages Chips
+      const subList = (game.subtitleLanguages || game.languages || "Português (Brasil), Inglês").split(',').map(s => s.trim());
+      document.getElementById('modal-sub-langs').innerHTML = subList.map(l => `
+        <span class="px-2.5 py-1 rounded-lg bg-gray-800 text-xs border border-gray-700 text-gray-200 flex items-center gap-1.5">
+          ${getLangFlag(l)} ${l}
+        </span>
+      `).join('');
+
+      // Platforms Chips
+      const plats = game.platforms.split(',').map(s => s.trim());
+      document.getElementById('modal-platforms').innerHTML = plats.map(p => `
+        <span class="px-2 py-0.5 rounded bg-gray-800 text-[11px] font-semibold text-gray-300 border border-gray-700">${p}</span>
+      `).join('');
+
+      // Library Action Buttons
+      renderModalLibraryActions(game.id);
+      renderModalComments(game.id);
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function renderModalLibraryActions(gameId) {
+      const current = userLibrary[gameId];
+      const actions = [
+        { id: 'favorite', label: 'Favorito', icon: 'fa-heart', color: 'rose' },
+        { id: 'playing', label: 'Jogando', icon: 'fa-gamepad', color: 'cyan' },
+        { id: 'finished', label: 'Zerado', icon: 'fa-trophy', color: 'emerald' },
+        { id: 'backlog', label: 'Quero Jogar', icon: 'fa-bookmark', color: 'amber' }
+      ];
+
+      document.getElementById('modal-library-actions').innerHTML = actions.map(a => {
+        const isSelected = current === a.id;
+        return `
+          <button onclick="setGameStatus(${gameId}, '${a.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${isSelected ? `bg-${a.color}-600 text-white shadow-lg` : 'bg-gray-800 hover:bg-gray-700 text-gray-300'}">
+            <i class="fa-solid ${a.icon}"></i> ${a.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setGameStatus(gameId, status) {
+      if (userLibrary[gameId] === status) {
+        delete userLibrary[gameId];
+      } else {
+        userLibrary[gameId] = status;
+      }
+      localStorage.setItem('estilo_gamer_library', JSON.stringify(userLibrary));
+      renderModalLibraryActions(gameId);
+      updateLibraryBadge();
+      renderHome();
+      renderCatalog();
+      renderRetro();
+      renderLibrary();
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+      activeModalGame = null;
+    }
+
+    // COMMENTS SYSTEM
+    function renderModalComments(gameId) {
+      const baseComments = [
+        { author: "Gabriel_Gamer", text: "Jogabilidade espetacular, trilha sonora inesquecível!", time: "Há 2 horas" },
+        { author: "AnaPlay", text: "A dublagem em português ficou perfeita demais!", time: "Ontem" }
+      ];
+      const custom = customComments[gameId] || [];
+      const list = [...custom, ...baseComments];
+
+      document.getElementById('modal-comments-list').innerHTML = list.map(c => `
+        <div class="p-3 rounded-xl bg-gray-800/60 border border-gray-700/50 space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-indigo-400">@${c.author}</span>
+            <span class="text-[10px] text-gray-500">${c.time}</span>
+          </div>
+          <p class="text-xs text-gray-200">${c.text}</p>
+        </div>
+      `).join('');
+    }
+
+    function addModalComment() {
+      const input = document.getElementById('new-comment-input');
+      const text = input.value.trim();
+      if (!text || !activeModalGame) return;
+
+      if (!customComments[activeModalGame.id]) {
+        customComments[activeModalGame.id] = [];
+      }
+      customComments[activeModalGame.id].unshift({
+        author: "Você",
+        text: text,
+        time: "Agora mesmo"
+      });
+      localStorage.setItem('estilo_gamer_comments', JSON.stringify(customComments));
+      input.value = '';
+      renderModalComments(activeModalGame.id);
+    }
+
+    // ROLETA GAMER (RANDOM GAME PICKER)
+    function openRouletteModal() {
+      document.getElementById('roulette-modal').classList.remove('hidden');
+      document.getElementById('btn-view-roulette').classList.add('hidden');
+      document.getElementById('roulette-emoji').textContent = '🎲';
+      document.getElementById('roulette-game-title').textContent = 'Girar a Roleta';
+      document.getElementById('roulette-genre').textContent = 'Clique no botão abaixo';
+    }
+
+    function closeRouletteModal() {
+      document.getElementById('roulette-modal').classList.add('hidden');
+    }
+
+    function spinRoulette() {
+      const btn = document.getElementById('btn-spin');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sorteando...';
+
+      let count = 0;
+      const interval = setInterval(() => {
+        const random = allGames[Math.floor(Math.random() * allGames.length)];
+        document.getElementById('roulette-emoji').textContent = random.iconEmoji || '🎮';
+        document.getElementById('roulette-game-title').textContent = random.title;
+        document.getElementById('roulette-genre').textContent = `${random.genre} • Metascore: ${random.criticScore}`;
+        count++;
+
+        if (count > 15) {
+          clearInterval(interval);
+          rouletteGame = random;
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-rotate"></i> Girar Novamente';
+          document.getElementById('btn-view-roulette').classList.remove('hidden');
+
+          // Confetti explosion
+          if (window.confetti) {
+            confetti({
+              particleCount: 80,
+              spread: 70,
+              origin: { y: 0.6 }
+            });
+          }
+        }
+      }, 100);
+    }
+
+    function openRouletteGameDetail() {
+      if (rouletteGame) {
+        closeRouletteModal();
+        openDetailModal(rouletteGame.id);
+      }
+    }
+
+    // ADD NEW GAME MODAL & FORM
+    function openAddGameModal() {
+      document.getElementById('add-game-modal').classList.remove('hidden');
+    }
+
+    function closeAddGameModal() {
+      document.getElementById('add-game-modal').classList.add('hidden');
+    }
+
+    function submitNewGame(e) {
+      e.preventDefault();
+      const newGame = {
+        id: Date.now(),
+        title: document.getElementById('add-title').value.trim(),
+        genre: document.getElementById('add-genre').value,
+        subGenres: "Comunidade",
+        ageRating: document.getElementById('add-age').value,
+        platforms: document.getElementById('add-platforms').value.trim(),
+        releaseDate: new Date().getFullYear().toString(),
+        developer: "Comunidade Gamer",
+        description: document.getElementById('add-desc').value.trim() || "Jogo cadastrado por membro da comunidade.",
+        criticScore: parseInt(document.getElementById('add-critic').value) || 85,
+        userScore: parseFloat(document.getElementById('add-user').value) || 8.8,
+        audioLanguages: document.getElementById('add-audio-langs').value.trim(),
+        subtitleLanguages: document.getElementById('add-sub-langs').value.trim(),
+        coverGradientStart: "#6366F1",
+        coverGradientEnd: "#4338CA",
+        iconEmoji: "🎮"
+      };
+
+      allGames.unshift(newGame);
+      const stored = JSON.parse(localStorage.getItem('estilo_gamer_custom_games') || '[]');
+      stored.unshift(newGame);
+      localStorage.setItem('estilo_gamer_custom_games', JSON.stringify(stored));
+
+      closeAddGameModal();
+      renderHome();
+      renderCatalog();
+      renderRetro();
+      switchTab('catalog');
+      openDetailModal(newGame.id);
+    }
+
+    // RUN ON LOAD
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
