@@ -1,0 +1,6 @@
+{
+  "name": "Estilo-Gamer",
+  "description": "Plataforma de jogos com rankings de notas dos usuários e da crítica, discussões e comentários, busca avançada com catálogo global de +850k jogos, biblioteca pessoal de favoritos, gerador de jogo aleatório e notificações de lançamentos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
