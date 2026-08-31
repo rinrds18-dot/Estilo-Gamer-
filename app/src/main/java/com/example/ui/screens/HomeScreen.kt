@@ -97,7 +97,7 @@ val RANKING_TABS = listOf(
     RankingTab("Mais Esperados", Icons.Default.Upcoming, "Lançamentos mais aguardados pela comunidade")
 )
 
-val QUICK_GENRES = listOf("Todos", "PS2", "PS3", "RPG", "Ação", "Terror", "Indie", "Aventura", "Sandbox", "Corrida", "Luta")
+val QUICK_GENRES = listOf("Todos", "📱 Mobile", "PS2", "PS3", "RPG", "Ação", "Terror", "Indie", "Aventura", "Sandbox", "Corrida", "Luta")
 
 @Composable
 fun HomeScreen(
@@ -130,9 +130,20 @@ fun HomeScreen(
     }.filter { game ->
         when (selectedGenreChip) {
             "Todos" -> true
+            "📱 Mobile", "Mobile" -> game.platforms.contains("Android", ignoreCase = true) ||
+                game.platforms.contains("iOS", ignoreCase = true) ||
+                game.platforms.contains("Mobile", ignoreCase = true)
             "PS2" -> game.platforms.contains("PlayStation 2", ignoreCase = true)
             "PS3" -> game.platforms.contains("PlayStation 3", ignoreCase = true)
             else -> game.genre.equals(selectedGenreChip, true) || game.subGenres.contains(selectedGenreChip, true)
+        }
+    }
+
+    val mobileGames = remember(allGames) {
+        allGames.filter {
+            it.platforms.contains("Android", ignoreCase = true) ||
+            it.platforms.contains("iOS", ignoreCase = true) ||
+            it.platforms.contains("Mobile", ignoreCase = true)
         }
     }
 
@@ -525,6 +536,169 @@ fun HomeScreen(
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp
                         )
+                    }
+                }
+            }
+
+            // Mobile Games Section: Android & iOS
+            if (mobileGames.isNotEmpty()) {
+                item {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(text = "📱", fontSize = 18.sp)
+                                Column {
+                                    Text(
+                                        text = "Jogos Mobile em Alta",
+                                        color = TextPrimary,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 16.sp
+                                    )
+                                    Text(
+                                        text = "${mobileGames.size} títulos para Android & iOS",
+                                        color = TextMuted,
+                                        fontSize = 11.sp
+                                    )
+                                }
+                            }
+                            Text(
+                                text = "Ver Todos",
+                                color = NeonEmerald,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .clickable { selectedGenreChip = "📱 Mobile" }
+                                    .padding(horizontal = 8.dp, vertical = 4.dp)
+                            )
+                        }
+
+                        LazyRow(
+                            contentPadding = PaddingValues(horizontal = 16.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            items(mobileGames) { game ->
+                                Card(
+                                    modifier = Modifier
+                                        .width(165.dp)
+                                        .clip(RoundedCornerShape(14.dp))
+                                        .border(1.dp, GameSurfaceBorder, RoundedCornerShape(14.dp))
+                                        .clickable { onNavigateToDetail(game.id) },
+                                    colors = CardDefaults.cardColors(containerColor = GameSurfaceElevated)
+                                ) {
+                                    Column(modifier = Modifier.fillMaxWidth()) {
+                                        // Header visual banner
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .height(92.dp)
+                                                .background(
+                                                    Brush.verticalGradient(
+                                                        listOf(
+                                                            parseColorSafe(game.coverGradientStart, NeonEmerald),
+                                                            parseColorSafe(game.coverGradientEnd, GameSurface)
+                                                        )
+                                                    )
+                                                ),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Text(
+                                                text = game.iconEmoji,
+                                                fontSize = 38.sp
+                                            )
+                                            // Mobile Platform Badge
+                                            Box(
+                                                modifier = Modifier
+                                                    .align(Alignment.TopStart)
+                                                    .padding(6.dp)
+                                                    .clip(RoundedCornerShape(6.dp))
+                                                    .background(NeonEmerald.copy(alpha = 0.25f))
+                                                    .border(1.dp, NeonEmerald, RoundedCornerShape(6.dp))
+                                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                                            ) {
+                                                Text(
+                                                    text = "📱 Mobile",
+                                                    color = NeonEmerald,
+                                                    fontWeight = FontWeight.Black,
+                                                    fontSize = 9.sp
+                                                )
+                                            }
+                                            // Critic / User score
+                                            Box(
+                                                modifier = Modifier
+                                                    .align(Alignment.TopEnd)
+                                                    .padding(6.dp)
+                                            ) {
+                                                CriticScoreBadge(score = game.criticScore)
+                                            }
+                                        }
+
+                                        // Details
+                                        Column(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(10.dp),
+                                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            Text(
+                                                text = game.title,
+                                                color = TextPrimary,
+                                                fontWeight = FontWeight.Bold,
+                                                fontSize = 12.sp,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                            Text(
+                                                text = game.genre,
+                                                color = TextMuted,
+                                                fontSize = 10.sp
+                                            )
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                horizontalArrangement = Arrangement.SpaceBetween,
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Text(
+                                                    text = "★ ${game.userScore}",
+                                                    color = NeonAmber,
+                                                    fontSize = 11.sp,
+                                                    fontWeight = FontWeight.Bold
+                                                )
+                                                if (game.hasPtBrVoice) {
+                                                    Text(
+                                                        text = "🇧🇷 Dublado",
+                                                        color = NeonCyan,
+                                                        fontSize = 9.sp,
+                                                        fontWeight = FontWeight.Bold
+                                                    )
+                                                } else if (game.hasPtBrSubtitles) {
+                                                    Text(
+                                                        text = "🇧🇷 PT-BR",
+                                                        color = TextSecondary,
+                                                        fontSize = 9.sp
+                                                    )
+                                                } else {
+                                                    Text(
+                                                        text = game.developer.take(12),
+                                                        color = TextMuted,
+                                                        fontSize = 9.sp
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }

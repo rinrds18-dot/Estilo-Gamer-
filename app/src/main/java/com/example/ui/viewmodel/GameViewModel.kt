@@ -224,11 +224,23 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 game.developer.contains(filters.query, ignoreCase = true) ||
                 game.description.contains(filters.query, ignoreCase = true)
 
-            val matchGenre = filters.genre == "Todos" || game.genre.equals(filters.genre, ignoreCase = true) || game.subGenres.contains(filters.genre, ignoreCase = true)
+            val matchGenre = when (filters.genre) {
+                "Todos" -> true
+                "📱 Mobile", "Mobile" -> game.platforms.contains("Android", ignoreCase = true) ||
+                    game.platforms.contains("iOS", ignoreCase = true) ||
+                    game.platforms.contains("Mobile", ignoreCase = true)
+                else -> game.genre.equals(filters.genre, ignoreCase = true) || game.subGenres.contains(filters.genre, ignoreCase = true)
+            }
 
             val matchAge = filters.age == "Todos" || game.ageRating.equals(filters.age, ignoreCase = true)
 
-            val matchPlatform = filters.platform == "Todos" || game.platforms.contains(filters.platform, ignoreCase = true)
+            val matchPlatform = when (filters.platform) {
+                "Todos" -> true
+                "Mobile", "📱 Mobile", "Mobile (Android/iOS)" -> game.platforms.contains("Android", ignoreCase = true) ||
+                    game.platforms.contains("iOS", ignoreCase = true) ||
+                    game.platforms.contains("Mobile", ignoreCase = true)
+                else -> game.platforms.contains(filters.platform, ignoreCase = true)
+            }
 
             val matchLanguage = when (filters.language) {
                 "Todos" -> true

@@ -105,6 +105,9 @@
         <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-indigo-600 text-white">
           <i class="fa-solid fa-house"></i> Início
         </button>
+        <button onclick="switchTab('mobile')" id="nav-mobile" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-gray-300 hover:text-white hover:bg-gray-800">
+          <i class="fa-solid fa-mobile-screen-button text-emerald-400"></i> Jogos Mobile
+        </button>
         <button onclick="switchTab('catalog')" id="nav-catalog" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-gray-300 hover:text-white hover:bg-gray-800">
           <i class="fa-solid fa-layer-group"></i> Catálogo Geral
         </button>
@@ -159,6 +162,26 @@
               <i class="fa-solid fa-sliders"></i> Ver Todos com Filtros
             </button>
           </div>
+        </div>
+      </div>
+
+      <!-- HIGHLIGHT: JOGOS MOBILE EM ALTA (ANDROID & IOS) -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">📱</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold font-heading text-white">Jogos Mobile em Alta</h2>
+              <p class="text-xs text-gray-400">Sucessos para Android & iOS com dublagem e gráficos impressionantes</p>
+            </div>
+          </div>
+          <button onclick="switchTab('mobile')" class="text-xs sm:text-sm text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
+            Ver Todos Mobile <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+        <div id="mobile-home-carousel" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Populated via JS -->
         </div>
       </div>
 
@@ -401,24 +424,65 @@
 
     </div>
 
+    <!-- TAB 5: MOBILE GAMES HUB (ANDROID & IOS) -->
+    <div id="tab-mobile" class="tab-content hidden space-y-6">
+      
+      <!-- Mobile Header Hero -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 border border-emerald-500/30 p-6 sm:p-8 shadow-2xl">
+        <div class="flex flex-col sm:flex-row items-center gap-6">
+          <div class="text-6xl sm:text-7xl">📱</div>
+          <div class="space-y-2 text-center sm:text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold uppercase">
+              Universo Android & iOS
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold font-heading text-white">
+              Os Melhores Jogos Mobile
+            </h2>
+            <p class="text-gray-300 text-sm max-w-2xl">
+              De RPGs de mundo aberto e shooters competitivos a indies premiados e casuais lendários: descubra os maiores sucessos dos smartphones com notas, suporte a controles e dublagens PT-BR.
+            </p>
+          </div>
+        </div>
+
+        <!-- Mobile Sub-Filters -->
+        <div class="mt-6 pt-4 border-t border-gray-800 flex flex-wrap gap-2 justify-center sm:justify-start">
+          <button onclick="setMobileFilter('all')" id="btn-mobile-all" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition">Todos Mobile</button>
+          <button onclick="setMobileFilter('RPG')" id="btn-mobile-rpg" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition">⚔️ RPGs & Gacha</button>
+          <button onclick="setMobileFilter('FPS')" id="btn-mobile-fps" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition">🎯 Shooters & Battle Royale</button>
+          <button onclick="setMobileFilter('Estratégia')" id="btn-mobile-strat" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition">♟️ Estratégia & MOBAs</button>
+          <button onclick="setMobileFilter('Dublado')" id="btn-mobile-dub" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition">🇧🇷 Dublados PT-BR</button>
+        </div>
+      </div>
+
+      <!-- Mobile Games Grid -->
+      <div id="mobile-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated via JS -->
+      </div>
+
+    </div>
+
   </main>
 
   <!-- MOBILE BOTTOM NAVIGATION BAR -->
-  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 glass-card border-t border-gray-800 px-4 py-2 flex items-center justify-around">
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 glass-card border-t border-gray-800 px-3 py-2 flex items-center justify-around">
     <button onclick="switchTab('home')" class="mobile-nav-btn flex flex-col items-center gap-1 text-indigo-400 text-xs font-semibold py-1">
-      <i class="fa-solid fa-house text-lg"></i>
+      <i class="fa-solid fa-house text-base"></i>
       <span>Início</span>
     </button>
+    <button onclick="switchTab('mobile')" class="mobile-nav-btn flex flex-col items-center gap-1 text-emerald-400 text-xs font-semibold py-1">
+      <i class="fa-solid fa-mobile-screen text-base"></i>
+      <span>Mobile</span>
+    </button>
     <button onclick="switchTab('catalog')" class="mobile-nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-white text-xs font-semibold py-1">
-      <i class="fa-solid fa-layer-group text-lg"></i>
+      <i class="fa-solid fa-layer-group text-base"></i>
       <span>Catálogo</span>
     </button>
     <button onclick="switchTab('retro')" class="mobile-nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-white text-xs font-semibold py-1">
-      <i class="fa-solid fa-trophy text-amber-400 text-lg"></i>
+      <i class="fa-solid fa-trophy text-amber-400 text-base"></i>
       <span>PS2/PS3</span>
     </button>
     <button onclick="switchTab('library')" class="mobile-nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-white text-xs font-semibold py-1">
-      <i class="fa-solid fa-bookmark text-cyan-400 text-lg"></i>
+      <i class="fa-solid fa-bookmark text-cyan-400 text-base"></i>
       <span>Biblioteca</span>
     </button>
   </div>
@@ -951,6 +1015,276 @@
         iconEmoji: "🏫",
         audioLanguages: "Inglês",
         subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão"
+      },
+      {
+        id: 110,
+        title: "Genshin Impact",
+        genre: "RPG",
+        subGenres: "Mundo Aberto, Gacha, Ação Anime",
+        criticScore: 86,
+        userScore: 8.8,
+        ageRating: "12+",
+        platforms: "Android, iOS, PC, PlayStation 5, PlayStation 4",
+        releaseDate: "2020",
+        developer: "miHoYo / HoYoverse",
+        description: "Explore o vasto continente de Teyvat com sete nações elementares em um dos RPGs de mundo aberto mais impressionantes do mobile.",
+        coverGradientStart: "#0284C7",
+        coverGradientEnd: "#0C4A6E",
+        iconEmoji: "✨",
+        audioLanguages: "Inglês, Japonês, Chinês, Coreano",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Japonês, Coreano, Chinês"
+      },
+      {
+        id: 111,
+        title: "Call of Duty: Mobile",
+        genre: "FPS",
+        subGenres: "Tiro, Battle Royale, Multiplayer Competitivo",
+        criticScore: 81,
+        userScore: 8.7,
+        ageRating: "16+",
+        platforms: "Android, iOS",
+        releaseDate: "2019",
+        developer: "TiMi Studio / Activision",
+        description: "A experiência definitiva de tiro em primeira pessoa no celular com mapas clássicos (Nuketown, Crash) e dublagem 100% PT-BR.",
+        coverGradientStart: "#15803D",
+        coverGradientEnd: "#052E16",
+        iconEmoji: "🎯",
+        audioLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Japonês",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Japonês"
+      },
+      {
+        id: 112,
+        title: "Free Fire (MAX)",
+        genre: "Ação",
+        subGenres: "Battle Royale Mobile, Sobrevivência",
+        criticScore: 78,
+        userScore: 8.5,
+        ageRating: "12+",
+        platforms: "Android, iOS",
+        releaseDate: "2017",
+        developer: "111dots Studio / Garena",
+        description: "O fenômeno do Battle Royale no Brasil! Partidas ágeis de 10 minutos para 50 jogadores totalmente em português.",
+        coverGradientStart: "#EA580C",
+        coverGradientEnd: "#7C2D12",
+        iconEmoji: "🔥",
+        audioLanguages: "Português (Brasil), Inglês, Espanhol",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol"
+      },
+      {
+        id: 113,
+        title: "Honkai: Star Rail",
+        genre: "RPG",
+        subGenres: "Turnos, Espacial, Ficção Científica Anime",
+        criticScore: 88,
+        userScore: 9.0,
+        ageRating: "12+",
+        platforms: "Android, iOS, PC, PlayStation 5",
+        releaseDate: "2023",
+        developer: "HoYoverse",
+        description: "Embarque no Expresso Astral através da galáxia em um RPG tático de turnos deslumbrante vencedor do Jogo do Ano Mobile.",
+        coverGradientStart: "#6366F1",
+        coverGradientEnd: "#312E81",
+        iconEmoji: "🚂",
+        audioLanguages: "Inglês, Japonês, Chinês, Coreano",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Japonês, Chinês"
+      },
+      {
+        id: 114,
+        title: "League of Legends: Wild Rift",
+        genre: "Estratégia",
+        subGenres: "MOBA Mobile, 5v5 Competitivo",
+        criticScore: 89,
+        userScore: 8.6,
+        ageRating: "12+",
+        platforms: "Android, iOS",
+        releaseDate: "2020",
+        developer: "Riot Games",
+        description: "O MOBA mais famoso do planeta recriado do zero para celular, com controles touchscreen refinados e dublagem icônica em PT-BR.",
+        coverGradientStart: "#0284C7",
+        coverGradientEnd: "#1E3A8A",
+        iconEmoji: "⚔️",
+        audioLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Japonês, Coreano",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Japonês, Coreano"
+      },
+      {
+        id: 115,
+        title: "Brawl Stars",
+        genre: "Ação",
+        subGenres: "Multiplayer 3v3, Hero Shooter, Casual Competitivo",
+        criticScore: 84,
+        userScore: 8.9,
+        ageRating: "10+",
+        platforms: "Android, iOS",
+        releaseDate: "2018",
+        developer: "Supercell",
+        description: "Batalhas multiplayer rápidas em modos 3v3 e battle royale solo/dupla com dezenas de Brawlers carismáticos para colecionar.",
+        coverGradientStart: "#F59E0B",
+        coverGradientEnd: "#B45309",
+        iconEmoji: "⭐",
+        audioLanguages: "Inglês",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Italiano, Japonês"
+      },
+      {
+        id: 116,
+        title: "PUBG Mobile",
+        genre: "FPS",
+        subGenres: "Battle Royale Tático, Tiro Militar",
+        criticScore: 82,
+        userScore: 8.4,
+        ageRating: "16+",
+        platforms: "Android, iOS",
+        releaseDate: "2018",
+        developer: "LightSpeed & Quantum / Krafton",
+        description: "100 jogadores caem na ilha de Erangel em busca do cobiçado Chicken Dinner em um dos shooters mais realistas do mobile.",
+        coverGradientStart: "#D97706",
+        coverGradientEnd: "#451A03",
+        iconEmoji: "🪖",
+        audioLanguages: "Inglês, Português (Brasil - Pacote Vozes)",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Russo, Alemão, Árabe"
+      },
+      {
+        id: 117,
+        title: "Clash Royale",
+        genre: "Estratégia",
+        subGenres: "Tower Defense, Cartas em Tempo Real, 1v1",
+        criticScore: 86,
+        userScore: 8.7,
+        ageRating: "10+",
+        platforms: "Android, iOS",
+        releaseDate: "2016",
+        developer: "Supercell",
+        description: "Duelos estratégicos em tempo real com personagens do universo Clash. Monte seu deck e derrube o Rei adversário!",
+        coverGradientStart: "#3B82F6",
+        coverGradientEnd: "#1D4ED8",
+        iconEmoji: "👑",
+        audioLanguages: "Sem falas / Efeitos sonoros cômicos",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Italiano, Japonês"
+      },
+      {
+        id: 118,
+        title: "Dead Cells (Mobile Edition)",
+        genre: "Ação",
+        subGenres: "Roguelite, Metroidvania, Soulslike 2D",
+        criticScore: 92,
+        userScore: 9.3,
+        ageRating: "16+",
+        platforms: "Android, iOS, PC, PlayStation 4, Switch",
+        releaseDate: "2020",
+        developer: "Motion Twin / Playdigious",
+        description: "Um port móvel impecável a 60 FPS com suporte total a controles Bluetooth. Explore um castelo em constante mutação.",
+        coverGradientStart: "#DC2626",
+        coverGradientEnd: "#450A0A",
+        iconEmoji: "🗡️",
+        audioLanguages: "Sem falas",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Italiano, Japonês"
+      },
+      {
+        id: 119,
+        title: "Minecraft: Pocket Edition",
+        genre: "Sandbox",
+        subGenres: "Construção, Sobrevivência, Criatividade",
+        criticScore: 90,
+        userScore: 9.1,
+        ageRating: "Livre",
+        platforms: "Android, iOS, PC, Consoles",
+        releaseDate: "2011",
+        developer: "Mojang Studios",
+        description: "Crie, construa e explore mundos infinitos em blocos diretamente no seu bolso, com suporte a multiplayer e mods.",
+        coverGradientStart: "#15803D",
+        coverGradientEnd: "#14532D",
+        iconEmoji: "⛏️",
+        audioLanguages: "Sem falas",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Japonês, Chinês"
+      },
+      {
+        id: 120,
+        title: "Roblox",
+        genre: "Sandbox",
+        subGenres: "Criação de Jogos, Metaverso, Multijogador",
+        criticScore: 80,
+        userScore: 8.6,
+        ageRating: "10+",
+        platforms: "Android, iOS, PC, PlayStation 5, Xbox",
+        releaseDate: "2014",
+        developer: "Roblox Corporation",
+        description: "O universo virtual supremo onde milhões de pessoas jogam, criam e compartilham experiências em 3D todos os dias.",
+        coverGradientStart: "#EF4444",
+        coverGradientEnd: "#991B1B",
+        iconEmoji: "🧱",
+        audioLanguages: "Variável por experiência",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Coreano, Japonês"
+      },
+      {
+        id: 121,
+        title: "Stumble Guys",
+        genre: "Ação",
+        subGenres: "Party Game, Corrida de Obstáculos, Battle Royale",
+        criticScore: 79,
+        userScore: 8.5,
+        ageRating: "Livre",
+        platforms: "Android, iOS, PC, PlayStation, Xbox",
+        releaseDate: "2020",
+        developer: "Scopely / Kitka Games",
+        description: "Corra através de pistas de obstáculos caóticas com até 32 jogadores online até que reste apenas um campeão!",
+        coverGradientStart: "#06B6D4",
+        coverGradientEnd: "#0891B2",
+        iconEmoji: "🏃",
+        audioLanguages: "Sem falas",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Italiano, Japonês"
+      },
+      {
+        id: 122,
+        title: "Marvel Snap",
+        genre: "Estratégia",
+        subGenres: "Cartas Colecionáveis (CCG), Super-Heróis Marvel",
+        criticScore: 85,
+        userScore: 8.8,
+        ageRating: "10+",
+        platforms: "Android, iOS, PC",
+        releaseDate: "2022",
+        developer: "Second Dinner / Nuverse",
+        description: "Batalhas de cartas dinâmicas de 3 minutos com os heróis e vilões do multiverso Marvel e dublagem brasileira autêntica.",
+        coverGradientStart: "#8B5CF6",
+        coverGradientEnd: "#4C1D95",
+        iconEmoji: "⚡",
+        audioLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Japonês",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Japonês"
+      },
+      {
+        id: 123,
+        title: "Monument Valley II",
+        genre: "Quebra-Cabeça",
+        subGenres: "Geometria Impossível, Arte Minimalista, Narrativa",
+        criticScore: 88,
+        userScore: 9.2,
+        ageRating: "Livre",
+        platforms: "Android, iOS, PC",
+        releaseDate: "2017",
+        developer: "Ustwo Games",
+        description: "Guie uma mãe e sua filha por uma jornada através de arquiteturas surreais e quebra-cabeças visuais poéticos.",
+        coverGradientStart: "#EC4899",
+        coverGradientEnd: "#831843",
+        iconEmoji: "🏛️",
+        audioLanguages: "Sem falas",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Japonês"
+      },
+      {
+        id: 124,
+        title: "Subway Surfers",
+        genre: "Ação",
+        subGenres: "Endless Runner, Casual, World Tour",
+        criticScore: 80,
+        userScore: 9.0,
+        ageRating: "Livre",
+        platforms: "Android, iOS",
+        releaseDate: "2012",
+        developer: "SYBO Games",
+        description: "O clássico supremo dos celulares com mais de 4 bilhões de downloads. Desvie dos trens e do Guarda nas cidades do World Tour.",
+        coverGradientStart: "#F97316",
+        coverGradientEnd: "#9A3412",
+        iconEmoji: "🛹",
+        audioLanguages: "Sem falas",
+        subtitleLanguages: "Português (Brasil), Inglês, Espanhol, Francês, Alemão, Italiano, Japonês"
       }
     ];
 
@@ -962,6 +1296,7 @@
     let selectedPlatform = 'Todos';
     let selectedLanguage = 'Todos';
     let currentRetroFilter = 'all';
+    let currentMobileFilter = 'all';
     let currentLibraryTab = 'all';
     let activeModalGame = null;
     let rouletteGame = null;
@@ -982,6 +1317,7 @@
       renderPlatformChips();
       renderLanguageChips();
       renderHome();
+      renderMobile();
       renderCatalog();
       renderRetro();
       renderLibrary();
@@ -1035,7 +1371,7 @@
 
     // RENDER FILTER CHIPS
     function renderPlatformChips() {
-      const platforms = ["Todos", "PC", "PlayStation 5", "PlayStation 4", "PlayStation 3", "PlayStation 2", "Xbox Series X/S", "Nintendo Switch", "Steam Deck"];
+      const platforms = ["Todos", "Android", "iOS", "PC", "PlayStation 5", "PlayStation 4", "PlayStation 3", "PlayStation 2", "Xbox Series X/S", "Nintendo Switch", "Steam Deck"];
       const container = document.getElementById('platform-chips');
       container.innerHTML = platforms.map(p => `
         <button onclick="setPlatformFilter('${p}')" class="px-3 py-1.5 rounded-lg border transition ${selectedPlatform === p ? 'bg-indigo-600 border-indigo-500 text-white font-bold' : 'bg-gray-900 border-gray-700 text-gray-400 hover:text-gray-200'}">
@@ -1141,6 +1477,13 @@
 
     // RENDER HOME PAGE SECTIONS
     function renderHome() {
+      // 0. Mobile Games Highlights
+      const mobileGames = allGames.filter(g => g.platforms.includes('Android') || g.platforms.includes('iOS')).slice(0, 4);
+      const mobileContainer = document.getElementById('mobile-home-carousel');
+      if (mobileContainer) {
+        mobileContainer.innerHTML = mobileGames.map(createGameCardHTML).join('');
+      }
+
       // 1. Retro PS2 & PS3 Carousel / Grid
       const retroGames = allGames.filter(g => g.platforms.includes('PlayStation 2') || g.platforms.includes('PlayStation 3')).slice(0, 4);
       document.getElementById('retro-home-carousel').innerHTML = retroGames.map(createGameCardHTML).join('');
@@ -1152,6 +1495,50 @@
       // 3. PT-BR Dubbed Highlights
       const ptBrGames = allGames.filter(g => checkPtBrStatus(g).hasVoice).slice(0, 6);
       document.getElementById('ptbr-dubbed-grid').innerHTML = ptBrGames.map(createGameCardHTML).join('');
+    }
+
+    // RENDER MOBILE HUB
+    function renderMobile() {
+      let filtered = allGames.filter(g => g.platforms.includes('Android') || g.platforms.includes('iOS'));
+      if (currentMobileFilter === 'RPG') {
+        filtered = filtered.filter(g => g.genre.includes('RPG') || (g.subGenres && g.subGenres.toLowerCase().includes('rpg')) || (g.subGenres && g.subGenres.toLowerCase().includes('gacha')));
+      } else if (currentMobileFilter === 'FPS') {
+        filtered = filtered.filter(g => g.genre === 'FPS' || (g.subGenres && g.subGenres.toLowerCase().includes('tiro')) || (g.subGenres && g.subGenres.toLowerCase().includes('battle royale')));
+      } else if (currentMobileFilter === 'Estratégia') {
+        filtered = filtered.filter(g => g.genre === 'Estratégia' || (g.subGenres && g.subGenres.toLowerCase().includes('moba')) || (g.subGenres && g.subGenres.toLowerCase().includes('tower defense')) || (g.subGenres && g.subGenres.toLowerCase().includes('cartas')));
+      } else if (currentMobileFilter === 'Dublado') {
+        filtered = filtered.filter(g => checkPtBrStatus(g).hasVoice);
+      }
+
+      const grid = document.getElementById('mobile-grid');
+      if (!grid) return;
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-12 text-center text-gray-400">Nenhum jogo mobile encontrado para este filtro.</div>`;
+      } else {
+        grid.innerHTML = filtered.map(createGameCardHTML).join('');
+      }
+    }
+
+    function setMobileFilter(filter) {
+      currentMobileFilter = filter;
+      const buttons = [
+        { id: 'btn-mobile-all', val: 'all' },
+        { id: 'btn-mobile-rpg', val: 'RPG' },
+        { id: 'btn-mobile-fps', val: 'FPS' },
+        { id: 'btn-mobile-strat', val: 'Estratégia' },
+        { id: 'btn-mobile-dub', val: 'Dublado' }
+      ];
+      buttons.forEach(b => {
+        const el = document.getElementById(b.id);
+        if (el) {
+          if (b.val === filter) {
+            el.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition';
+          } else {
+            el.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-300 transition';
+          }
+        }
+      });
+      renderMobile();
     }
 
     // RENDER CATALOG WITH ACTIVE FILTERS

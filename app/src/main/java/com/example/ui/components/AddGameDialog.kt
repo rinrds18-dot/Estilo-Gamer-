@@ -73,7 +73,7 @@ import com.example.ui.theme.TextSecondary
 
 val ALL_GENRES = listOf("RPG", "Ação", "Aventura", "Terror", "Indie", "Quebra-Cabeça", "Estratégia", "Luta", "Corrida", "Sandbox", "Simulação", "FPS")
 val ALL_AGE_RATINGS = listOf("Livre", "10+", "12+", "14+", "16+", "18+")
-val ALL_PLATFORMS = listOf("PC", "PlayStation 5", "PlayStation 4", "PlayStation 3", "PlayStation 2", "Xbox Series X/S", "Nintendo Switch", "Android", "iOS", "Steam Deck")
+val ALL_PLATFORMS = listOf("PC", "Android", "iOS", "Mobile", "PlayStation 5", "PlayStation 4", "PlayStation 3", "PlayStation 2", "Xbox Series X/S", "Nintendo Switch", "Steam Deck")
 val ALL_LANGUAGES = listOf("Português (Brasil)", "Inglês", "Espanhol", "Japonês", "Francês", "Alemão", "Italiano", "Coreano", "Chinês", "Russo")
 val EMOJI_OPTIONS = listOf("🎮", "🗡️", "🏹", "🧟", "🏎️", "🧙‍♂️", "🤖", "🚀", "🪐", "🔥", "⚡", "👑", "🥊", "🌾")
 

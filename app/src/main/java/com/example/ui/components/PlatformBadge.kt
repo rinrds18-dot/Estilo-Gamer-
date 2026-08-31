@@ -36,6 +36,7 @@ fun getPlatformIcon(platform: String): ImageVector {
         clean.contains("pc") || clean.contains("windows") || clean.contains("mac") -> Icons.Default.Computer
         clean.contains("android") -> Icons.Default.PhoneAndroid
         clean.contains("ios") || clean.contains("iphone") || clean.contains("ipad") -> Icons.Default.PhoneIphone
+        clean.contains("mobile") -> Icons.Default.PhoneAndroid
         clean.contains("switch") || clean.contains("nintendo") -> Icons.Default.SportsEsports
         clean.contains("steam") || clean.contains("deck") -> Icons.Default.VideogameAsset
         else -> Icons.Default.Gamepad
@@ -58,6 +59,7 @@ fun getPlatformShortCode(platform: String): String {
         clean.contains("steam deck") -> "Deck"
         clean.contains("android") -> "Android"
         clean.contains("ios") -> "iOS"
+        clean.contains("mobile") -> "Mobile"
         clean.contains("pc") -> "PC"
         else -> platform.trim().take(6)
     }
