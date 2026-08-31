@@ -4,8 +4,8 @@
   "private": true,
   "description": "Estilo-Gamer - Plataforma de jogos com rankings, busca, filtros de idiomas, catálogo PS2/PS3 e biblioteca pessoal.",
   "scripts": {
-    "build": "echo 'Static ready'",
-    "start": "npx serve ."
+    "build": "mkdir -p public && cp -rf index.html public/",
+    "start": "npx serve public"
   },
   "keywords": ["games", "gaming", "ps2", "ps3", "metacritic", "ratings", "reviews"],
   "author": "Estilo-Gamer",
